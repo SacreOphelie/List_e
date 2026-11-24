@@ -31,8 +31,13 @@
     text-decoration: none;
     font-weight: 400;
     color: $couleur-sombre;
+    height:30px;
+    text-decoration: none;
 }
 
+@mixin border($color: $couleur-sombre, $width : 1px){
+    border: $width solid $color;
+}
 // Couleurs
 
 $couleur-primaire:#FD572F;
@@ -43,16 +48,17 @@ $couleur-claire:#FBF2E1;
 
 // Padding
 $padding-xsmall: 5px;
-$padding-small: 10px;
-$padding-medium: 20px;
-$padding-large: 50px;
+$padding-small: 12px;
+$padding-medium: 24px;
+$padding-large: 40px;
 $padding-xlarge: 100px;
 
 // Gap
-$gap-xsmall: 5px;
-$gap-small: 10px;
-$gap-medium: 20px;
+$gap-xsmall: 8px;
+$gap-small: 12px;
+$gap-medium: 24px;
 $gap-large: 40px;
+$gap-xlarge: 100px;
 
 // border radius
 $border-radius-small: 10px;

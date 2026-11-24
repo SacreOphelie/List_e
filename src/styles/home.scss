@@ -1,0 +1,29 @@
+#home{
+    .wrapper{
+        display:flex;
+        gap: $gap-large;
+        .left{
+            width:50%;
+            display:flex;
+            flex-direction:column;
+            gap:$gap-medium;
+            .sous-titre{
+                p{
+                    @include bouton($taille:24px,$align:left);
+                }
+            }
+            h1{
+                @include titre();
+            }
+            .text{
+                display:flex;
+                flex-direction:column;
+                gap:$gap-small;
+                p{
+                    @include texte();
+                    height:fit-content;
+                }
+            }
+        }
+    }
+}

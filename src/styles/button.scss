@@ -1,0 +1,42 @@
+.primary-button{
+    position: relative;
+    z-index:$z-index-low;
+    width:fit-content;
+    &:hover{
+        button,a{
+            transform:translate(5px,5px);
+        }
+    }
+    height:fit-content;
+    button, a{
+        transform:translate(0px,0px);
+        transition: transform .4s cubic-bezier(.65, 0, .35, 1);
+        cursor:pointer;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        @include border();
+        background-color: $couleur-terciaire;
+        border-radius: $border-radius-medium;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding:$padding-xsmall $padding-medium;
+        text-decoration: none;
+        p{
+            @include bouton();
+        }
+    }
+    &::before{
+        content:'';
+        display:block;
+        position:absolute;
+        top:5px;
+        left:5px;
+        width:100%;
+        height:100%;
+        background-color:$couleur-sombre;
+        z-index:$z-index-nul;
+        border-radius:$border-radius-medium;
+    }
+}
