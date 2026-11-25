@@ -1,6 +1,10 @@
 import PrimaryButton from "@/components/PrimaryButton";
 import "@/styles/home.scss";
 import Underline from "@/components/Underline";
+import AnimationBulles from "@/components/Bulles/Animation";
+import Image from "next/image";
+
+
 
 export default function Home() {
   return (
@@ -20,6 +24,10 @@ export default function Home() {
               <PrimaryButton text="Créer une liste gratuitement" url="/" />
             </div>
             <div className="right">
+              <AnimationBulles />
+              <div className="mobile">
+                <Image src="/images/Mobile.png" alt="phone" width={300} height={400} />
+              </div>
             </div>
           </div>
         </div>

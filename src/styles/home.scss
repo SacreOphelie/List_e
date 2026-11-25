@@ -2,8 +2,10 @@
     .wrapper{
         display:flex;
         gap: $gap-large;
+        justify-content:space-between;
+        align-items:center;
         .left{
-            width:50%;
+            width:45%;
             display:flex;
             flex-direction:column;
             gap:$gap-medium;
@@ -25,5 +27,58 @@
                 }
             }
         }
+        .right{
+            width:40%;
+            // background-color:$couleur-primaire;
+            height:450px;
+            position:relative;
+            display:flex;
+            flex-direction:column;
+            overflow:hidden;
+            gap:$gap-medium;
+            justify-content:flex-end;
+            padding-bottom:90px;
+            .mobile{
+                width:auto;
+                height:100%;
+                position:absolute;
+                top:0;
+                left:50%;
+                transform:translateX(-50%);
+                z-index:$z-index-low;
+                img{
+                    object-fit:contain;
+                    width:100%;
+                    height:100%;
+                }
+            }
+        }
     }
 }
+.bulle-container{
+    display:flex;
+    flex-direction:column;
+    z-index:$z-index-medium;
+}
+.bulle{
+    border-radius:$border-radius-medium;
+    padding:$padding-small;
+    width:fit-content;
+    position:relative;
+    p{
+        @include texte();
+    }
+    &:has(.message.couleur-primaire){
+        background-color:$couleur-primaire;
+        border-bottom-right-radius:0px;
+        align-self:flex-end;
+        p{
+            color:$couleur-claire;
+        }
+    }
+    &:has(.message.couleur-secondaire){
+        background-color:$couleur-secondaire;
+        border-bottom-left-radius:0px;
+    }
+}
+
