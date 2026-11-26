@@ -1,4 +1,9 @@
 #home{
+    .illu-fleche{
+        height:40px;
+        bottom:25px;
+        right:25px;
+    }
     .wrapper{
         display:flex;
         gap: $gap-large;
@@ -34,10 +39,22 @@
             position:relative;
             display:flex;
             flex-direction:column;
-            overflow:hidden;
-            gap:$gap-medium;
+            // overflow:hidden;
+            gap:$gap-large;
             justify-content:flex-end;
-            padding-bottom:90px;
+            .illu-cadeau{
+                z-index:$z-index-low;
+                height:125px;
+                top:-45px;
+                left:140px;
+                transform:rotate(-25deg);
+            }
+            .illu-rond{
+                z-index:$z-index-low;
+                height:100px;
+                bottom:0px;
+                right:170px;
+            }
             .mobile{
                 width:auto;
                 height:100%;
@@ -52,33 +69,50 @@
                     height:100%;
                 }
             }
+            .animation-bulle{
+                width:100%;
+                height:100%;
+                position:relative;
+                display:flex;
+                flex-direction:column;
+                justify-content:flex-end;
+                z-index:$z-index-medium;
+                gap:$gap-medium;
+                padding-bottom:90px;
+                overflow:hidden;
+            }
+            .sous-texte{
+                @include texte($taille:14px,$align:center);
+                position:absolute;
+                bottom:-20px;
+                width:100%;
+            }
         }
     }
 }
 .bulle-container{
     display:flex;
     flex-direction:column;
-    z-index:$z-index-medium;
-}
-.bulle{
-    border-radius:$border-radius-medium;
-    padding:$padding-small;
-    width:fit-content;
-    position:relative;
-    p{
-        @include texte();
-    }
-    &:has(.message.couleur-primaire){
-        background-color:$couleur-primaire;
-        border-bottom-right-radius:0px;
-        align-self:flex-end;
+    .bulle{
+        border-radius:$border-radius-medium;
+        padding:$padding-small;
+        width:fit-content;
+        position:relative;
         p{
-            color:$couleur-claire;
+            @include texte();
         }
-    }
-    &:has(.message.couleur-secondaire){
-        background-color:$couleur-secondaire;
-        border-bottom-left-radius:0px;
+        &:has(.message.couleur-primaire){
+            background-color:$couleur-primaire;
+            border-bottom-right-radius:0px;
+            align-self:flex-end;
+            p{
+                color:$couleur-claire;
+            }
+        }
+        &:has(.message.couleur-secondaire){
+            background-color:$couleur-secondaire;
+            border-bottom-left-radius:0px;
+        }
     }
 }
 
