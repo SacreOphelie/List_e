@@ -4,28 +4,28 @@ import '@/styles/nav.scss';
 import Logo from '@/components/Logo';
 import IconeCompte from '@/components/icones/Compte';
 import Link from 'next/link';
-import { useRef,useLayoutEffect,useState } from 'react';
-
-const links =[
-  { href: '/', label: 'Accueil' },
-  { href: '/', label: 'Comment ça marche ?' },
-  { href: '/', label: 'Thèmes' },
-  { href: '/', label: 'FAQ' }
-]
+import { useRef,useLayoutEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import {links} from '@/lib/pages';
 
 export default function Nav() {
   const ul = useRef<HTMLUListElement>(null);
   const selecteur = useRef<HTMLSpanElement>(null);
-  const [active, setActive] = useState(0);
+  const pathname = usePathname();
 
-  const switchSelecteur = (li:HTMLElement) => {
-    selecteur.current!.style.width = `${li.offsetWidth}px`;
-    selecteur.current!.style.transform = `translateX(${li.offsetLeft}px)`;
-  }
-  // Place le sélecteur sur le premier lien avant l'affichage
+  // On utilise un état pour forcer le re-render du composant lorsque l'index actif change, ce qui permet de mettre à jour la classe "active" sur le lien correspondant.
+  const active = links.findIndex(({href})=> href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  // mettre à jour la position et la largeur du sélecteur lorsque l'index actif change, afin que le sélecteur suive le lien actif.
   useLayoutEffect(() => {
-    switchSelecteur(ul.current!.querySelector('li')!);
-  }, []);
+    const sel = selecteur.current;
+    const li = ul.current?.querySelectorAll('li')[active];
+    if (!sel || !li) return;
+
+    sel.style.width = `${li.offsetWidth}px`;
+    sel.style.transform = `translateX(${li.offsetLeft}px)`;
+
+  }, [active]);
 
   return (
     <nav className="wrapper">
@@ -33,7 +33,7 @@ export default function Nav() {
         <ul ref={ul}>
           <span className="nav-selecteur" ref={selecteur}></span>
           {links.map((link,i) => (
-            <li key={link.label} onClick={(e) => {switchSelecteur(e.currentTarget); setActive(i);}}>
+            <li key={link.href}>
               <Link href={link.href} className={active === i ? 'active' : ''}>{link.label}</Link>
             </li>
           ))}

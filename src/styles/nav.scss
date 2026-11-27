@@ -16,11 +16,11 @@ nav{
         height: 100%;
         position: relative;
         .nav-selecteur{
-            width:100px;
+            width:125px;
             height: 50px;
             position:absolute;
-            transition: transform .4s cubic-bezier(.65, 0, .35, 1),
-                        width .4s cubic-bezier(.65, 0, .35, 1);
+            transition: transform .5s $bounce,
+                        width .5s $bounce;
             &::before{
                 content:'';
                 display:block;
@@ -56,7 +56,7 @@ nav{
                 @include texte($taille:20px,$weight:600);
                 z-index:$z-index-low;
                 position:relative;
-                transition: color .4s cubic-bezier(.65, 0, .35, 1);
+                transition: color .4s $bounce;
             }
         }
     }
@@ -75,7 +75,7 @@ nav{
             align-items:center;
             justify-content:flex-start;
             gap:$gap-xsmall;
-            transition: width .4s cubic-bezier(.65, 0, .35, 1);
+            transition: width .4s $bounce;
             span{
                 @include texte($taille:20px,$weight:600,$couleur:$couleur-claire);
             }

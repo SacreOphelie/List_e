@@ -1,9 +1,4 @@
 #home{
-    .illu-fleche{
-        height:40px;
-        bottom:25px;
-        right:25px;
-    }
     .wrapper{
         display:flex;
         gap: $gap-large;
@@ -18,9 +13,6 @@
                 p{
                     @include bouton($taille:24px,$align:left);
                 }
-            }
-            h1{
-                @include titre();
             }
             .text{
                 display:flex;

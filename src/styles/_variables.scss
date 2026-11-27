@@ -72,3 +72,6 @@ $z-index-low: 1;
 $z-index-medium: 10;
 $z-index-high: 100;
 $z-index-max: 1000;
+
+// Animation bounce
+$bounce: cubic-bezier(.65, 0, .35, 1);

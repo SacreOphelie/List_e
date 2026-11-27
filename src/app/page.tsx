@@ -9,7 +9,7 @@ import FrontPage from "@/components/FrontPage";
 
 export default function Home() {
   return (
-    <FrontPage id="home" suivant="/comment-ca-marche">
+    <FrontPage id="home">
       <div className="wrapper">
         <div className="left">
           <div className="sous-titre">

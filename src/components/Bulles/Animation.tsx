@@ -16,12 +16,11 @@ const messages = [
   "On peut séparer le montant pour ce gros cadeau ?",
   "Tu sais s'il y a un thème particulier pour la fête ?",
 ]
-
-
-
+// Animation des bulles de discussion
 export default function AnimationBulles(){
     const [step, setStep] = useState(0);
 
+    // On utilise un useEffect pour mettre à jour l'état "step" toutes les 2 secondes, ce qui déclenche l'affichage des bulles de discussion.
     useEffect(() => {
         const interval = setInterval(() => {
             setStep((prev) => prev+1);
@@ -29,6 +28,7 @@ export default function AnimationBulles(){
         return () => clearInterval(interval);
     }, []);
 
+    // On calcule le nombre de bulles à afficher en fonction de l'étape actuelle, avec un maximum de 5 bulles.
     const count = Math.min(step, 5);
     const ids = Array.from({ length: count }, (_, i) => step - count + i);
 
@@ -37,25 +37,24 @@ export default function AnimationBulles(){
             <AnimatePresence mode="popLayout" initial={false}>
                 {ids.map((id) => {
                 const isRight = id % 2 === 0;
-
                 return (
                     <motion.div
-                    key={id}
-                    layout
-                    initial={{ y: 100 }}
-                    animate={{ y: 0 }}
-                    exit={{ y: -115 ,opacity:0}}
-                    transition={{
-                        type: "spring",
-                        bounce: 0.30,
-                        duration: 1,
-                        layout: {
-                        type: "spring",
-                        bounce: 0.25,
-                        duration: 1,
-                        },
-                    }}
-                    className="bulle-container"
+                        key={id}
+                        layout
+                        initial={{ y: 100 }}
+                        animate={{ y: 0 }}
+                        exit={{ y: -115 ,opacity:0}}
+                        transition={{
+                            type: "spring",
+                            bounce: 0.30,
+                            duration: 1,
+                            layout: {
+                            type: "spring",
+                            bounce: 0.25,
+                            duration: 1,
+                            },
+                        }}
+                        className="bulle-container"
                     >
                     <Bulle
                         message={messages[id % messages.length]}

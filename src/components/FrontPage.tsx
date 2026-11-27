@@ -1,24 +1,50 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Fleche from "@/components/illustrations/Fleche";
-import { useState,useEffect } from "react";
+import {motion} from "motion/react";
+import {links} from "@/lib/pages";
 
-export default function FrontPage({id,children, suivant="/page-suivante"}: {id?: string; children: React.ReactNode; suivant?: string}){
+
+export default function FrontPage({id,children}: {id?: string; children: React.ReactNode;}){
     const router = useRouter();
+    const pathname = usePathname();
+
+    const currentIndex = links.findIndex((link) => link.href === pathname);
+    const isFirst = currentIndex === 0;
+    const isLast = currentIndex === links.length - 1;
 
     const nextPage = () => {
-        router.push(suivant);
+      if (!isLast) {
+        router.push(links[currentIndex + 1].href);
+      }
     };
 
+    const previousPage = () => {
+      if (!isFirst) {
+        router.push(links[currentIndex - 1].href);
+      }
+    };
     return(
         <div className="page" id={id}>
       <div className="papier">
         <div className="slide">
-          <Fleche onClick={nextPage} />
-          <div className="wrapper">
-            {children}
+          <div className="container-fleche">
+            <div className="fleche-precedente">
+              {!isFirst && <Fleche onClick={previousPage} />}
+            </div>
+            <div className="fleche-suivante">
+              {!isLast && <Fleche onClick={nextPage} />}
+            </div>
           </div>
+          <motion.div 
+            className="wrapper" 
+            initial={{opacity: 0, y: 50}} 
+            animate={{opacity: 1, y: 0}} 
+            transition={{duration: 0.5}}
+          >
+            {children}
+          </motion.div>
         </div>
       </div>
     </div>
