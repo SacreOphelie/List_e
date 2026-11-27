@@ -4,7 +4,7 @@ import { useRouter, usePathname } from "next/navigation";
 import Fleche from "@/components/illustrations/Fleche";
 import {motion} from "motion/react";
 import {links} from "@/lib/pages";
-
+import {useScrollNavigation} from "@/hooks/useScrollNavigation";
 
 export default function FrontPage({id,children}: {id?: string; children: React.ReactNode;}){
     const router = useRouter();
@@ -25,6 +25,9 @@ export default function FrontPage({id,children}: {id?: string; children: React.R
         router.push(links[currentIndex - 1].href);
       }
     };
+
+    useScrollNavigation({ onNext: nextPage, onPrevious: previousPage });
+
     return(
         <div className="page" id={id}>
       <div className="papier">
