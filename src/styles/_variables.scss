@@ -35,8 +35,16 @@
     text-decoration: none;
 }
 
-@mixin border($color: $couleur-sombre, $width : 1px){
-    border: $width solid $color;
+@mixin stroke(){
+    --dash: 10;
+    --gap: 10;
+    --width: 1;
+    --color: $couleur-sombre;
+    background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='black' stroke-width='2' stroke-dasharray='10%2c 10' stroke-linecap='round'/%3e%3c/svg%3e");
+}
+
+@mixin border($color: $couleur-sombre, $width : 1px, $style: solid){
+    border: $width $style $color;
 }
 // Couleurs
 
