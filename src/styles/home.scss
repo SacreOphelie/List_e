@@ -10,7 +10,7 @@
             flex-direction:column;
             gap:$gap-medium;
             .sous-titre{
-                p{
+                h2{
                     @include bouton($taille:24px,$align:left);
                 }
             }

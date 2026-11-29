@@ -13,7 +13,7 @@ export default function Home() {
       <div className="wrapper">
         <div className="left">
           <div className="sous-titre">
-            <p>Ne soyez plus jamais à court d'idées</p>
+            <h2>Ne soyez plus jamais à court d'idées</h2>
           </div>
           <h1><Underline text="Créez"/> et <Underline text="partagez"/> vos listes de cadeaux</h1>
           <div className="text">

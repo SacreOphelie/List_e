@@ -19,8 +19,8 @@ nav{
             width:125px;
             height: 50px;
             position:absolute;
-            transition: transform .5s $bounce,
-                        width .5s $bounce;
+            transition: transform 0.5s $bounce,
+                        width 0.5s $bounce;
             &::before{
                 content:'';
                 display:block;
@@ -56,7 +56,7 @@ nav{
                 @include texte($taille:20px,$weight:600);
                 z-index:$z-index-low;
                 position:relative;
-                transition: color .4s $bounce;
+                transition: color 0.4s $bounce;
             }
         }
     }
@@ -76,7 +76,7 @@ nav{
             align-items:center;
             justify-content:flex-start;
             gap:3px;
-            transition: width .4s $bounce;
+            transition: width 0.4s $bounce;
             span{
                 @include texte($taille:20px,$weight:600,$couleur:$couleur-claire);
             }
