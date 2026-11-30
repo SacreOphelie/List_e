@@ -15,6 +15,7 @@
         gap:$gap-xlarge;
         justify-content:center;
         align-items:center;
+        position:relative;
         .container-choice{
             width:fit-content;
             display:flex;
@@ -54,7 +55,15 @@
             @include border();
             padding:$padding-small;
             position:relative;
-            overflow:hidden;
+            .illu-collant{
+                height:33px;
+                top:-22px;
+                left:50%;
+                transform:translateX(-50%);
+                svg{
+                    transform:rotate(-2deg)
+                }
+            }
             .numero-step{
                 position:absolute;
                 top:5px;
