@@ -83,4 +83,7 @@ $z-index-high: 100;
 $z-index-max: 1000;
 
 // Animation bounce
-$bounce: cubic-bezier(.65, 0, .35, 1);
+// Rebond simple (un seul dépassement)
+$bounce: cubic-bezier(.34, 1.56, .64, 1);
+
+$gentle: cubic-bezier(.65, 0, .35, 1);

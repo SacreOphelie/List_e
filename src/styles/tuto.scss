@@ -33,15 +33,15 @@
                 position:absolute;
                 z-index:$z-index-low;
                 border-radius:$border-radius-medium;
-                transition: transform 0.5s $bounce,
-                        width 0.5s $bounce;
+                transition: transform 0.5s $gentle,
+                        width 0.5s $gentle;
             }
             .choice{
                 padding:$padding-small;
                 position:relative;
                 z-index:$z-index-medium;
                 cursor:pointer;
-                transition: color 0.4s $bounce;
+                transition: color 0.4s $gentle;
             }
         }
     }

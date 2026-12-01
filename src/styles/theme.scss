@@ -1,0 +1,128 @@
+#theme{
+    .wrapper{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap:$gap-large;
+    }
+    .titre{
+        display:flex;
+        flex-direction:column;
+        gap:$gap-medium;
+        width:650px;
+        h1{
+            text-align:center;
+        }
+        p{
+            @include texte($taille:20px,$align:center,$weight:600);
+        }
+    }
+    .container-card-theme{
+        display:flex;
+        gap:$gap-medium;
+        flex-wrap:wrap;
+        justify-content:center;
+        .card-theme{
+            width:250px;
+            height:250px;
+            padding:$padding-xsmall;
+            background-color:$couleur-secondaire;
+            display:flex;
+            justify-content:flex-start;
+            align-items:flex-start;
+            border-radius:$border-radius-medium;
+            overflow:hidden;
+            img{
+                width:100%;
+                height:100%;
+                object-fit:cover;
+                border-radius:$border-radius-medium;
+                position:relative;
+                z-index:$z-index-low;
+                transition: width 0.7s $bounce, height 0.7s $bounce;
+            }
+
+            .contenu{
+                width:100%;
+                height:100%;
+                position:relative;
+                .texte{
+                    position:absolute;
+                    bottom:0;
+                    right:0;
+                    width:80%;
+                    height:32px;
+                    background-color:$couleur-claire;
+                    border-top-left-radius:$border-radius-medium;
+                    border-bottom-right-radius:$border-radius-medium;
+                    padding:$padding-xsmall $padding-medium;
+                    z-index:$z-index-medium;
+                    transition:
+                        height 0.7s $bounce,
+                        width 0.7s $bounce,
+                        padding 0.7s $bounce,
+                        border-radius 0.3s $gentle;
+                }
+                .illu-etoile{
+                    height:25px;
+                    bottom:10px;
+                    left:5px;
+                    transform:translateY(100px);
+                    transition: transform 0.5s $gentle;
+                }
+                .illu-shine{
+                    height:30px;
+                    top:-15px;
+                    right:5px;
+                    transform:translateY(100px);
+                    transition: transform 0.5s $gentle;
+                }
+                h4{
+                    @include bouton();
+                }
+
+                p{
+                    @include texte($align:right);
+                    opacity:0;
+                    transition: opacity 0.2s ease; 
+                }
+            }
+
+            &:hover{
+                img{
+                    width:75px;
+                    height:75px;
+                    z-index:$z-index-medium;
+                }
+                .texte{
+                    height:90%;
+                    width:100%;
+                    z-index:$z-index-low;
+                    padding:$padding-large $padding-small;
+                    border-radius:$border-radius-medium;
+                    transition:
+                        height 0.7s $bounce,
+                        width 0.1s $gentle,
+                        padding 0.5s $gentle,
+                        border-radius 0.5s $gentle;
+                    .illu-etoile{
+                        transform:translateY(0px);
+                        transition: transform 1s $bounce;
+                    }
+                    .illu-shine{
+                        transform:translateY(0px);
+                        transition: transform 1s $bounce;
+                    }
+                    h4{ 
+                        text-align:right; 
+                    }
+                    p{
+                        opacity:1;
+                        transition: opacity 0.4s ease 0.25s;
+                    }
+                }
+            }
+        }
+    }
+}
