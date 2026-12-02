@@ -6,7 +6,7 @@ export default function CardTheme({name="", description="", themeImages=""}) {
     return(
         <div className="card-theme" >
             <div className="contenu">
-                <Image src={themeImages} alt="Theme" width={300} height={200} />
+                <Image src={themeImages} alt="Theme Image" width={300} height={200} />
                 <div className="texte">
                     <Etoile />
                     <Shine />
