@@ -15,9 +15,21 @@ export default async function Themes() {
           <p>Associez une ambiance visuelle et une palette de couleurs uniques à vos listes pour les distinguer en un coup d'œil. </p>
         </div>
         <div className="container-card-theme">
-          {themes.map((theme) => (
-            <CardTheme key={theme.id} name={theme.name} description={theme.description} />
-          ))}
+          {themes.map((theme) => {
+            const firstImage = theme.themeImages?.[0];
+            const imageUrl = firstImage
+              ? `${process.env.API_URL}/images/themes/${firstImage.imagePath}`
+              : null;
+
+            return (
+              <CardTheme
+                key={theme.id}
+                name={theme.name}
+                description={theme.description}
+                themeImages={imageUrl}
+              />
+            );
+          })}
         </div>
       </div>
     </FrontPage>

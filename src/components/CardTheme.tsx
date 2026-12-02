@@ -2,11 +2,11 @@ import Image from "next/image";
 import Etoile from "@/components/illustrations/Etoile";
 import Shine from "@/components/illustrations/Shine";
 
-export default function CardTheme({name="", description=""}) {
+export default function CardTheme({name="", description="", themeImages=""}) {
     return(
         <div className="card-theme" >
             <div className="contenu">
-                <Image src="/images/themes/noel.jpg" alt="Theme" width={300} height={200} />
+                <Image src={themeImages} alt="Theme" width={300} height={200} />
                 <div className="texte">
                     <Etoile />
                     <Shine />
