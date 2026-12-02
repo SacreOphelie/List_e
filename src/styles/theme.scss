@@ -69,14 +69,14 @@
                     bottom:10px;
                     left:5px;
                     transform:translateY(100px);
-                    transition: transform 0.5s $gentle;
+                    transition: transform 0.2s $gentle;
                 }
                 .illu-shine{
                     height:30px;
                     top:-15px;
                     right:5px;
                     transform:translateY(100px);
-                    transition: transform 0.5s $gentle;
+                    transition: transform 0.2s $gentle;
                 }
                 h4{
                     @include bouton();
@@ -108,11 +108,11 @@
                         border-radius 0.5s $gentle;
                     .illu-etoile{
                         transform:translateY(0px);
-                        transition: transform 1s $bounce;
+                        transition: transform 0.5s $bounce;
                     }
                     .illu-shine{
                         transform:translateY(0px);
-                        transition: transform 1s $bounce;
+                        transition: transform 0.5s $bounce;
                     }
                     h4{ 
                         text-align:right; 

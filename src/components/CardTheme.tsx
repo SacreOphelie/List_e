@@ -2,7 +2,7 @@ import Image from "next/image";
 import Etoile from "@/components/illustrations/Etoile";
 import Shine from "@/components/illustrations/Shine";
 
-export default function CardTheme() {
+export default function CardTheme({name="", description=""}) {
     return(
         <div className="card-theme" >
             <div className="contenu">
@@ -10,8 +10,8 @@ export default function CardTheme() {
                 <div className="texte">
                     <Etoile />
                     <Shine />
-                    <h4>Noël</h4>
-                    <p>Identifiez visuellement vos listes de fêtes en un coup d'œil et plongez vos proches dans l'esprit de Noël dès leur arrivée.</p>
+                    <h4>{name}</h4>
+                    <p>{description}</p>
                 </div>
             </div>
         </div>
