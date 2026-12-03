@@ -1,5 +1,6 @@
 import "@/styles/style.scss";
 import Nav from "@/components/Nav";
+import Curseur from "@/components/Curseur";
 
 export const metadata = {
   title: "List.e",
@@ -10,6 +11,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="fr">
       <body>
+        <Curseur />
         <header><Nav /></header>
         <main>{children}</main>
       </body>

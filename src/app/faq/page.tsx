@@ -1,10 +1,12 @@
 import FrontPage from "@/components/FrontPage";
+import Underline from "@/components/Underline";
+import "@/styles/faq.scss";
 
-export default function Home() {
+export default function FAQ() {
   return (
-    <FrontPage id="home">
+    <FrontPage id="faq">
       <div className="wrapper">
-        <h1>FAQ</h1>
+        <h1><Underline text="FAQ" /></h1>
       </div>
     </FrontPage>
   );

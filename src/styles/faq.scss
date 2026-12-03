@@ -1,0 +1,12 @@
+#faq{
+    .wrapper{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap:$gap-large;
+    }
+    h1{
+        text-align:center;
+    }
+}
