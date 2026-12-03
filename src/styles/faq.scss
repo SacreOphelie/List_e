@@ -10,12 +10,14 @@
         text-align:center;
     }
     .feuille-faq{
+        --ligne: 35px;
+        --decalage: -18px;
         width:1000px;
         height:fit-content;
-        padding:$padding-small;
+        padding: 0 $padding-small;
+        padding-top: $padding-xlarge;
         background-color:$couleur-claire;
         border-radius:$border-radius-medium;
-        padding-top:$padding-xlarge;
         position:relative;
         .container-ellipse{
             position:absolute;
@@ -28,6 +30,40 @@
             overflow:hidden;
             .ellipse{
                 margin-top:-5px;
+            }
+        }
+        .container-faq{
+             
+            display:flex;
+            flex-direction:column;
+            gap: var(--ligne);
+            padding: 0 $padding-medium;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent calc(var(--ligne) - 1px),
+                rgba(0, 0, 0, 0.2) calc(var(--ligne) - 1px),
+                rgba(0, 0, 0, 0.2) var(--ligne)
+            );
+            background-position: 0 var(--decalage);
+            padding-bottom: $padding-xlarge;
+            .question{
+                p{
+                    @include ecriture($align:left);
+                    line-height: var(--ligne); 
+                    margin: 0;
+                    padding-block: 0;
+                }
+            }
+            .response{
+                // overflow:hidden; 
+                p{
+                    @include ecriture($align:left);
+                    line-height: var(--ligne);
+                    margin: 0;
+                    padding-block: 0;
+                    color:$couleur-primaire;
+                }
             }
         }
     }

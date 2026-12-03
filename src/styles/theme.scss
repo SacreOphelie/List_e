@@ -79,7 +79,8 @@
                     transition: transform 0.2s $gentle;
                 }
                 h4{
-                    @include bouton();
+                    @include ecriture();
+                    height:30px;
                 }
 
                 p{
