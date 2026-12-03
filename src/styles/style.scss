@@ -14,6 +14,7 @@ body,a,button,input,textarea,select {
     height: 100vh;
     padding: $padding-small;
     overflow: hidden;
+    z-index: $z-index-nul;
     .papier {
         width: 100%;
         overflow: hidden;
@@ -24,6 +25,7 @@ body,a,button,input,textarea,select {
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 300 300'%3E%3Cfilter id='papier-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.12' numOctaves='4' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23ffffff' surfaceScale='1.4' result='light'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papier-grain)' opacity='0.25'/%3E%3C/svg%3E");
         background-repeat: repeat;
         background-blend-mode: multiply;
+        z-index: $z-index-nul;
         h1{
             @include titre();
         }
@@ -141,7 +143,23 @@ body,a,button,input,textarea,select {
         height:10px;
         border-radius:$border-radius-small;
         background-color:$couleur-secondaire;
-        z-index:$z-index-nul;
+        z-index:$z-index-under;
+    }
+}
+
+.ombre{
+    position:relative;
+    &::before{
+        content:'';
+        display:block;
+        position:absolute;
+        top:10px;
+        left:10px;
+        width:100%;
+        height:100%;
+        border-radius:$border-radius-medium;
+        background-color:$couleur-sombre;
+        z-index:$z-index-under;
     }
 }
 
@@ -182,5 +200,15 @@ body,a,button,input,textarea,select {
                 }
             }
         }
+    }
+}
+
+#ellipse{
+    width:30px;
+    height:auto;
+    path{
+        fill:$couleur-claire;
+        stroke:$couleur-sombre;
+        stroke-width:8;
     }
 }

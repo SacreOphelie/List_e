@@ -76,7 +76,8 @@ $border-radius-large: 50px;
 $rayon-onglet: 20px;
 
 // z-index
-$z-index-nul: -1;
+$z-index-under: -1;
+$z-index-nul: 0;
 $z-index-low: 1;
 $z-index-medium: 10;
 $z-index-high: 100;

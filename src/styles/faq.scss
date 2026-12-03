@@ -9,4 +9,26 @@
     h1{
         text-align:center;
     }
+    .feuille-faq{
+        width:1000px;
+        height:fit-content;
+        padding:$padding-small;
+        background-color:$couleur-claire;
+        border-radius:$border-radius-medium;
+        padding-top:$padding-xlarge;
+        position:relative;
+        .container-ellipse{
+            position:absolute;
+            width:100%;
+            top:-5px;
+            left:0;
+            display:flex;
+            justify-content:space-between;
+            padding:0 $padding-medium;
+            overflow:hidden;
+            .ellipse{
+                margin-top:-5px;
+            }
+        }
+    }
 }
