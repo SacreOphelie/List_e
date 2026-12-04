@@ -1,4 +1,7 @@
 #faq{
+    .papier{
+        overflow:scroll;
+    }
     .wrapper{
         display: flex;
         justify-content: center;
@@ -8,6 +11,19 @@
     }
     h1{
         text-align:center;
+    }
+    .illu-cadeau{
+        height: 100px;
+        top: -70px;
+        right: -60px;
+        z-index: $z-index-under;
+        transform: rotate(25deg);
+    }
+    .illu-rond{
+        height: 100px;
+        bottom: -50px;
+        left: -40px;
+        z-index: $z-index-under;
     }
     .feuille-faq{
         --ligne: 35px;
@@ -48,6 +64,21 @@
             background-position: 0 var(--decalage);
             padding-bottom: $padding-xlarge;
             .question{
+                position:relative;
+                width:fit-content;
+                z-index:$z-index-low;
+                &::before{
+                    content:'';
+                    opacity:0.25;
+                    display:block;
+                    position:absolute;
+                    bottom:12px;
+                    left:0px;
+                    width:100%;
+                    height:10px;
+                    background-color:$couleur-primaire;
+                    z-index:$z-index-under;
+                }
                 p{
                     @include ecriture($align:left);
                     line-height: var(--ligne); 

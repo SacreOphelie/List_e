@@ -17,7 +17,7 @@ export default function Curseur() {
 
     // Détection du survol des éléments interactifs
     const onMouseOver = (e) => {
-      if (e.target.closest('a, button, input, textarea, [role="button"], .choice')) {
+      if (e.target.closest('a, button, input, textarea, [role="button"], .choice,.question')) {
         setIsHovering(true);
       } else {
         setIsHovering(false);

@@ -2,6 +2,8 @@ import FrontPage from "@/components/FrontPage";
 import Ellipse from "@/components/Ellipse";
 import "@/styles/faq.scss";
 import FAQComponent from "@/components/FAQComponent";
+import Cadeau from "@/components/illustrations/Cadeau";
+import Rond from "@/components/illustrations/Rond";
 
 const FaqData = [
     { question: "Dois-je avoir un compte pour voir une liste ?", response: "Non, vous pouvez consultez les listes publiques si votre proche les a partagées avec vous. Cependant, la liste sera donc disponible que via le lien partagé." },
@@ -18,6 +20,8 @@ export default function FAQ() {
       <div className="wrapper">
         <h1 className="underline">FAQ</h1>
         <div className="feuille-faq ombre">
+        <Cadeau />
+        <Rond />
           <div className="container-ellipse">
             {Array.from({ length: nbEllipses }).map((_, index) => (
               <Ellipse key={index} />
