@@ -6,7 +6,7 @@ import {motion} from "motion/react";
 import {links} from "@/lib/pages";
 import {useScrollNavigation} from "@/hooks/useScrollNavigation";
 
-export default function FrontPage({id,children}: {id?: string; children: React.ReactNode;}){
+export default function FrontPage({id,children,footer}: {id?: string; children: React.ReactNode;footer?: React.ReactNode;}){
     const router = useRouter();
     const pathname = usePathname();
 
@@ -48,6 +48,7 @@ export default function FrontPage({id,children}: {id?: string; children: React.R
           >
             {children}
           </motion.div>
+          {footer}
         </div>
       </div>
     </div>
