@@ -10,12 +10,10 @@
         display:flex;
         flex-direction:column;
         gap:$gap-medium;
-        width:650px;
-        h1{
-            text-align:center;
-        }
+        align-items:center;
         p{
             @include texte($taille:20px,$align:center,$weight:600);
+            width:650px;
         }
     }
     .container-card-theme{
