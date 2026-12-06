@@ -42,7 +42,7 @@ export default function AnimationBulles(){
                         key={id}
                         layout
                         initial={{ y: 100 }}
-                        animate={{ y: 0 }}
+                        animate={{ y: -10 }}
                         exit={{ y: -115 ,opacity:0}}
                         transition={{
                             type: "spring",

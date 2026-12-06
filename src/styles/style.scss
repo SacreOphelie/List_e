@@ -62,6 +62,10 @@ body,a,button,input,textarea,select {
 .wrapper{
     width:1500px;
     margin: 0 auto;
+    transition: width 0.4s $gentle;
+    @media(max-width:$width-portable){
+        width:90%;
+    }
 }
 // Logo
 #logo{

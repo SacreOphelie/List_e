@@ -18,7 +18,6 @@ export default function FAQ() {
 
   return (
     <FrontPage id="faq" footer={<Footer />}>
-      <div className="wrapper">
         <h1 className="underline">FAQ</h1>
         <div className="feuille-faq ombre">
         <Cadeau />
@@ -36,7 +35,6 @@ export default function FAQ() {
             ))}
           </div>
         </div>
-      </div>
     </FrontPage>
   );
 }

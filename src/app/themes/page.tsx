@@ -8,7 +8,6 @@ export default async function Themes() {
 
   return (
     <FrontPage id="theme">
-      <div className="wrapper">
         <div className="titre">
           <h1 className="underline">Thèmes</h1>
           <p>Associez une ambiance visuelle et une palette de couleurs uniques à vos listes pour les distinguer en un coup d'œil. </p>
@@ -29,7 +28,6 @@ export default async function Themes() {
             );
           })}
         </div>
-      </div>
     </FrontPage>
   );
 }

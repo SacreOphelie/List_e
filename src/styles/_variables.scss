@@ -97,5 +97,10 @@ $z-index-curseur: 10000;
 // Animation bounce
 // Rebond simple (un seul dépassement)
 $bounce: cubic-bezier(.34, 1.56, .64, 1);
-
 $gentle: cubic-bezier(.65, 0, .35, 1);
+
+// Responsive
+$width-portable:1550px;
+$width-tablette:1250px;
+$width-ipad:800px;
+$width-mobile:500px;

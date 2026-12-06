@@ -36,21 +36,21 @@
             gap:$gap-large;
             justify-content:flex-end;
             .illu-cadeau{
-                z-index:$z-index-low;
+                z-index:$z-index-under;
                 height:125px;
                 top:-45px;
-                left:140px;
+                left:0px;
                 transform:rotate(-25deg);
             }
             .illu-rond{
-                z-index:$z-index-low;
+                z-index:$z-index-under;
                 height:100px;
-                bottom:0px;
-                right:170px;
+                bottom:-20px;
+                right:20px;
             }
             .mobile{
-                width:auto;
-                height:100%;
+                width:300px;
+                height:auto;
                 position:absolute;
                 top:0;
                 left:50%;

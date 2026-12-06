@@ -9,7 +9,6 @@ import FrontPage from "@/components/FrontPage";
 export default function Home() {
   return (
     <FrontPage id="home">
-      <div className="wrapper">
         <div className="left">
           <div className="sous-titre">
             <h2>Ne soyez plus jamais à court d'idées</h2>
@@ -22,17 +21,16 @@ export default function Home() {
           <PrimaryButton text="Créer une liste gratuitement" url="/" />
         </div>
         <div className="right">
-          <Rond />
-          <Cadeau />
           <div className="animation-bulle">
             <AnimationBulles />
           </div>
           <div className="mobile">
+            <Rond />
+            <Cadeau />
             <Image src="/images/Mobile.png" alt="phone" width={300} height={400} />
           </div>
           <p className="sous-texte">* Ce que vous n'aurez plus jamais besoin d'écrire</p>
         </div>
-      </div>
     </FrontPage>
   );
 }

@@ -17,10 +17,15 @@
         }
     }
     .container-card-theme{
-        display:flex;
-        gap:$gap-medium;
-        flex-wrap:wrap;
-        justify-content:center;
+        display: grid;
+        grid-template-columns: repeat(4,250px);
+        column-gap: $gap-xlarge;
+        row-gap: $gap-large;
+        @media(max-width:$width-portable){
+            gap: $gap-medium;
+            width: 100%;
+            justify-content: space-between;
+        }
         .card-theme{
             width:250px;
             height:250px;

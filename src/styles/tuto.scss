@@ -13,6 +13,7 @@
         justify-content:center;
         align-items:center;
         position:relative;
+        width: 100%;
         .container-choice{
             width:fit-content;
             display:flex;
@@ -44,6 +45,11 @@
     .container-createur,.container-visiteur{
         display:flex;
         gap:$gap-xlarge;
+        @media(max-width:$width-portable){
+            gap: $gap-medium;
+            justify-content: space-between;
+            width: 100%;
+        }
         .container-step{
             width:250px;
             background-color:$couleur-claire;
