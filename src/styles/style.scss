@@ -152,22 +152,6 @@ body,a,button,input,textarea,select {
     }
 }
 
-.ombre{
-    position:relative;
-    &::before{
-        content:'';
-        display:block;
-        position:absolute;
-        top:10px;
-        left:10px;
-        width:100%;
-        height:100%;
-        border-radius:$border-radius-medium;
-        background-color:$couleur-sombre;
-        z-index:$z-index-under;
-    }
-}
-
 .cursor {
     width: 30px;
     height: 30px;

@@ -24,21 +24,25 @@ export default function Nav() {
 
     sel.style.width = `${li.offsetWidth}px`;
     sel.style.transform = `translateX(${li.offsetLeft}px)`;
-
   }, [active]);
 
   return (
     <nav className="wrapper">
-        <div className="nav-logo"><Logo /></div>
-        <ul ref={ul}>
-          <span className="nav-selecteur" ref={selecteur}></span>
-          {links.map((link,i) => (
-            <li key={link.href}>
-              <Link href={link.href} className={active === i ? 'active' : ''}>{link.label}</Link>
-            </li>
-          ))}
-        </ul>
-        <div className="nav-compte"><IconeCompte /></div>
+      <div className='menu-burger'>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div className="nav-logo"><Logo /></div>
+      <ul ref={ul}>
+        <span className="nav-selecteur" ref={selecteur}></span>
+        {links.map((link,i) => (
+          <li key={link.href}>
+            <Link href={link.href} className={active === i ? 'active' : ''}>{link.label}</Link>
+          </li>
+        ))}
+      </ul>
+      <div className="nav-compte"><IconeCompte /></div>
     </nav>
   );
 }

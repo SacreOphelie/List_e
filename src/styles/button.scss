@@ -27,16 +27,5 @@
             @include bouton();
         }
     }
-    &::before{
-        content:'';
-        display:block;
-        position:absolute;
-        top:5px;
-        left:5px;
-        width:100%;
-        height:100%;
-        background-color:$couleur-sombre;
-        z-index:$z-index-nul;
-        border-radius:$border-radius-medium;
-    }
+    @include ombre();
 }

@@ -29,6 +29,7 @@
         background-color:$couleur-claire;
         border-radius:$border-radius-medium;
         position:relative;
+        @include ombre($x:10px,$y:10px);
         .container-ellipse{
             position:absolute;
             width:100%;
