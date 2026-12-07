@@ -9,7 +9,7 @@ nav{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    ul{
+    .menu-desktop{
         display: flex;
         list-style: none;
         gap:$gap-large;
@@ -91,26 +91,84 @@ nav{
         display:none;
         width: 50px;
         height: 50px;
-        gap:$padding-xsmall;
-        flex-direction: column;
         background-color: $couleur-primaire;
         padding: $padding-small;
         position: relative;
         border-radius: $border-radius-medium;
-        justify-content: center;
         @include border();
-        span{
-            width: 100%;
-            height: 4px;
-            background-color: $couleur-claire;
-            display: block;
-            border-radius: $border-radius-small;
-        }
         @include ombre();
+        .span-burger{
+            width: 100%;
+            height:100%;
+            display:flex;
+            flex-direction: column;
+            gap:$padding-xsmall;
+            justify-content: center;
+            align-items: center;
+            span{
+                width: 100%;
+                height: 4px;
+                background-color: $couleur-claire;
+                display: block;
+                border-radius: $border-radius-small;
+                transition: transform 0.4s $gentle, opacity 0.4s $gentle;
+            }       
+            &.active{
+                span {
+                    &:nth-child(1) {
+                        transform: translateY(10px) rotate(45deg);
+                    }
+                    &:nth-child(2) {
+                        opacity: 0;
+                    }
+                    &:nth-child(3) {
+                        transform: translateY(-8px) rotate(-45deg);
+                    }
+                }
+            }
+        }
+        .menu-mobile{
+            position:absolute;
+            top:0px;
+            right:0;
+            width:fit-content;
+            list-style:none;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            padding:$padding-small;
+            gap:$gap-small;
+            border-radius:$border-radius-medium;
+            background-color:$couleur-primaire;
+            @include border();
+            opacity:0;
+            visibility:hidden;
+            pointer-events:none;
+            transition: opacity 0.4s $gentle, transform 0.4s $gentle;
+            z-index:$z-index-low;
+            li{
+                width:fit-content;
+            }
+            a{
+                @include texte($align:center,$couleur:$couleur-claire);
+                white-space:nowrap;
+            }
+        }
+        &.active{
+            .menu-mobile{
+                opacity:1;
+                visibility:visible;
+                pointer-events:auto;
+                transform: translateY(60px);
+                transition: opacity 0.4s $gentle, transform 0.4s $gentle;
+            }
+        }
+
     }
     @media(max-width:$width-tablette){
         flex-direction: row-reverse;
-        ul{
+        .menu-desktop{
             display:none;
         }
         .menu-burger{

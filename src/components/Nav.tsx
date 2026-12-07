@@ -4,7 +4,7 @@ import '@/styles/nav.scss';
 import Logo from '@/components/Logo';
 import IconeCompte from '@/components/icones/Compte';
 import Link from 'next/link';
-import { useRef,useLayoutEffect } from 'react';
+import { useRef,useLayoutEffect,useState } from 'react';
 import { usePathname } from 'next/navigation';
 import {links} from '@/lib/pages';
 
@@ -12,6 +12,7 @@ export default function Nav() {
   const ul = useRef<HTMLUListElement>(null);
   const selecteur = useRef<HTMLSpanElement>(null);
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
 
   // On utilise un état pour forcer le re-render du composant lorsque l'index actif change, ce qui permet de mettre à jour la classe "active" sur le lien correspondant.
   const active = links.findIndex(({href})=> href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -28,13 +29,22 @@ export default function Nav() {
 
   return (
     <nav className="wrapper">
-      <div className='menu-burger'>
-        <span></span>
-        <span></span>
-        <span></span>
+      <div className={isOpen ? "menu-burger active" : "menu-burger"} onClick={() => setIsOpen(!isOpen)}>
+        <div className={isOpen ? "span-burger active" : "span-burger"} onClick={() => setIsOpen(!isOpen)}>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+          <ul ref={ul} className="menu-mobile">
+            {links.map((link,i) => (
+              <li key={link.href}>
+                <Link href={link.href} className={active === i ? 'active' : ''}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
       </div>
       <div className="nav-logo"><Logo /></div>
-      <ul ref={ul}>
+      <ul ref={ul} className="menu-desktop">
         <span className="nav-selecteur" ref={selecteur}></span>
         {links.map((link,i) => (
           <li key={link.href}>
