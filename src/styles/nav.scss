@@ -9,6 +9,9 @@ nav{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    &:has(.menu-burger.active){
+        align-items: flex-start;
+    }
     .menu-desktop{
         display: flex;
         list-style: none;
@@ -63,6 +66,7 @@ nav{
     .nav-compte{
         position:relative;
         z-index:$z-index-low;
+        transition: opacity 0.4s $gentle;
         .icone-compte{
             width:50px;
             height:50px;
@@ -74,7 +78,7 @@ nav{
             display:flex;
             align-items:center;
             justify-content:flex-start;
-            gap:3px;
+            gap:4px;
             transition: width 0.4s $gentle;
             span{
                 @include texte($taille:20px,$weight:600,$couleur:$couleur-claire);
@@ -85,28 +89,35 @@ nav{
                 width:136.5px;
             }
         }
-        @include ombre();
+        @include ombre($height:50px);
+    }
+    .nav-burger{
+        display:flex;
+        gap:$gap-small;
     }
     .menu-burger{
         display:none;
-        width: 50px;
-        height: 50px;
+        transition: max-width 0.4s $gentle, max-height 0.4s $gentle;
+        max-width:50px;
+        max-height: 50px;
         background-color: $couleur-primaire;
         padding: $padding-small;
         position: relative;
         border-radius: $border-radius-medium;
         @include border();
         @include ombre();
+        flex-direction: column;
+        gap:$gap-small;
         .span-burger{
-            width: 100%;
+            width:100%;
             height:100%;
             display:flex;
             flex-direction: column;
             gap:$padding-xsmall;
             justify-content: center;
-            align-items: center;
+            align-items: flex-end;
             span{
-                width: 100%;
+                width: 28px;
                 height: 4px;
                 background-color: $couleur-claire;
                 display: block;
@@ -128,46 +139,31 @@ nav{
             }
         }
         .menu-mobile{
-            position:absolute;
-            top:0px;
-            right:0;
-            width:fit-content;
+            display:none;
+            flex-direction: column;
+            gap:$gap-medium;
+            justify-content: center;
+            align-items: center;
             list-style:none;
-            display:flex;
-            flex-direction:column;
-            align-items:center;
-            justify-content:center;
-            padding:$padding-small;
-            gap:$gap-small;
-            border-radius:$border-radius-medium;
-            background-color:$couleur-primaire;
-            @include border();
-            opacity:0;
-            visibility:hidden;
-            pointer-events:none;
-            transition: opacity 0.4s $gentle, transform 0.4s $gentle;
-            z-index:$z-index-low;
-            li{
-                width:fit-content;
-            }
             a{
-                @include texte($align:center,$couleur:$couleur-claire);
-                white-space:nowrap;
+                opacity:0;
+                @include texte($couleur:$couleur-claire);
+                transition: opacity 0.4s $gentle;
             }
         }
         &.active{
+            max-width: 210px;
+            max-height: 200px;
             .menu-mobile{
-                opacity:1;
-                visibility:visible;
-                pointer-events:auto;
-                transform: translateY(60px);
-                transition: opacity 0.4s $gentle, transform 0.4s $gentle;
+                display:flex;
+                a{
+                    opacity:1;
+                }
             }
         }
-
     }
     @media(max-width:$width-tablette){
-        flex-direction: row-reverse;
+        flex-direction: row;
         .menu-desktop{
             display:none;
         }

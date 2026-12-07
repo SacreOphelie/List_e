@@ -44,7 +44,7 @@
     text-decoration: none;
 }
 
-@mixin ombre($rayon: $border-radius-medium, $x: 5px, $y: 5px, $couleur: $couleur-sombre){
+@mixin ombre($rayon: $border-radius-medium, $x: 5px, $y: 5px, $couleur: $couleur-sombre,$height: 100%){
     &::before{
         content:'';
         display:block;
@@ -52,7 +52,7 @@
         top:$y;
         left:$x;
         width:100%;
-        height:100%;
+        height:$height;
         border-radius:$rayon;
         background-color:$couleur;
         z-index:$z-index-under;

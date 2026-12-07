@@ -29,20 +29,6 @@ export default function Nav() {
 
   return (
     <nav className="wrapper">
-      <div className={isOpen ? "menu-burger active" : "menu-burger"} onClick={() => setIsOpen(!isOpen)}>
-        <div className={isOpen ? "span-burger active" : "span-burger"} onClick={() => setIsOpen(!isOpen)}>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-          <ul ref={ul} className="menu-mobile">
-            {links.map((link,i) => (
-              <li key={link.href}>
-                <Link href={link.href} className={active === i ? 'active' : ''}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
-      </div>
       <div className="nav-logo"><Logo /></div>
       <ul ref={ul} className="menu-desktop">
         <span className="nav-selecteur" ref={selecteur}></span>
@@ -52,7 +38,25 @@ export default function Nav() {
           </li>
         ))}
       </ul>
-      <div className="nav-compte"><IconeCompte /></div>
+      <div className="nav-burger">
+        <div className="nav-compte"><IconeCompte /></div>
+        <div className={isOpen ? "menu-burger active" : "menu-burger"}>
+          <div className={isOpen ? "span-burger active" : "span-burger"} onClick={() => setIsOpen(!isOpen)}>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <ul ref={ul} className="menu-mobile">
+            {links.map((link,i) => (
+              <li key={link.href}>
+                <Link href={link.href} className={active === i ? 'active' : ''} onClick={() => setIsOpen(false)}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </nav>
   );
 }
