@@ -26,6 +26,12 @@
             width: 100%;
             justify-content: space-between;
         }
+        @media(max-width:$width-tablette){
+            display:grid;
+            grid-template-columns: repeat(2, 250px);
+            gap: $gap-large;
+            justify-content: center;
+        }
         .card-theme{
             width:250px;
             height:250px;
