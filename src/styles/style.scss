@@ -158,6 +158,9 @@ body,a,button,input,textarea,select {
         border-radius:$border-radius-small;
         background-color:$couleur-secondaire;
         z-index:$z-index-under;
+        @media(max-width:$width-ipad){
+            height:8px;
+        }
     }
 }
 

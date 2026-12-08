@@ -12,6 +12,10 @@
     font-weight: bolder;
     text-wrap: wrap;
     color: $couleur-sombre;
+    @media(max-width:$width-ipad){
+        font-size: $taille - 10px;
+        text-align: center;
+    }
 }
 
 @mixin texte($taille: 16px,$align: left, $weight: 400, $couleur: $couleur-sombre){
@@ -22,6 +26,9 @@
     font-weight: $weight;
     color: $couleur;
     text-wrap: wrap;
+    @media(max-width:$width-ipad){
+        font-size: $taille - 2px;
+    }
 }
 
 @mixin bouton($taille: 20px,$align: center){
@@ -33,6 +40,10 @@
     color: $couleur-sombre;
     height:30px;
     text-decoration: none;
+    @media(max-width:$width-ipad){
+        font-size: $taille - 2px;
+        height:25px;
+    }
 }
 @mixin ecriture($taille: 20px,$align: center){
     font-family: 'Borel', sans-serif;
@@ -42,6 +53,9 @@
     font-weight: 400;
     color: $couleur-sombre;
     text-decoration: none;
+    @media(max-width:$width-ipad){
+        font-size: $taille - 2px;
+    }
 }
 
 @mixin ombre($rayon: $border-radius-medium, $x: 5px, $y: 5px, $couleur: $couleur-sombre,$height: 100%){

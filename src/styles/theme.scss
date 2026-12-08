@@ -14,6 +14,9 @@
         p{
             @include texte($taille:20px,$align:center,$weight:600);
             width:650px;
+            @media(max-width:$width-ipad){
+                width: 100%;
+            }
         }
     }
     .container-card-theme{
@@ -31,6 +34,9 @@
             grid-template-columns: repeat(2, 250px);
             gap: $gap-large;
             justify-content: center;
+        }
+        @media(max-width:$width-ipad){
+            grid-template-columns: repeat(1, 250px);
         }
         .card-theme{
             width:250px;

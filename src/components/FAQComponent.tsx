@@ -8,7 +8,7 @@ export default function FAQComponent({ question="", response="" }) {
     return(
         <>
             <div className="question" onClick={() => setIsOpen(!isOpen)}>
-                <p>{question}</p>
+                <p><span>{question}</span></p>
             </div>
             <AnimatePresence initial={false}>
                 {isOpen && (

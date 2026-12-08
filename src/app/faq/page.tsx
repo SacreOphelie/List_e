@@ -15,6 +15,7 @@ const FaqData = [
 
 export default function FAQ() {
   const nbEllipses = 18; // Nombre d'ellipses à afficher
+  
 
   return (
     <FrontPage id="faq" footer={<Footer />}>

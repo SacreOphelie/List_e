@@ -56,6 +56,10 @@
             gap: $gap-xlarge;
             justify-content: center;
         }
+        @media(max-width:$width-ipad){
+            display:grid;
+            grid-template-columns: repeat(1, 250px);
+        }
         .container-step{
             width:250px;
             background-color:$couleur-claire;
