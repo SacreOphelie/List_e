@@ -1,5 +1,5 @@
 footer{
-    position:absolute;
+    position:fixed;
     bottom:0px;
     width:100%;
     left:0;
@@ -10,6 +10,7 @@ footer{
     max-height: 50px;
     padding-top: $padding-medium;
     transition: max-height 0.5s $gentle;
+    overflow: hidden;
     &::before {
         content: "";
         position: absolute;
@@ -21,13 +22,14 @@ footer{
     }
     .feuille{
         transform: translateY(150px);
+        opacity: 0;
         background-color: $couleur-claire;
         @include border();
         border-radius: $border-radius-medium;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 300 300'%3E%3Cfilter id='papier-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.12' numOctaves='4' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23ffffff' surfaceScale='1.4' result='light'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papier-grain)' opacity='0.25'/%3E%3C/svg%3E");
         background-repeat: repeat;
         background-blend-mode: multiply;
-        transition: transform 0.4s $gentle;
+        transition: transform 0.4s $gentle, opacity 0.4s $gentle;
         padding: $padding-medium $padding-large;
         z-index: $z-index-high;
     }
@@ -37,6 +39,11 @@ footer{
         div{
             width: fit-content;
         }
+        @media(max-width:$width-tablette){
+            flex-direction: column;
+            gap: $gap-small;
+            align-items: center;
+        }
     }
     .politique{
         display: flex;
@@ -44,7 +51,7 @@ footer{
         align-items: center;
         gap: $gap-medium;
         p{
-            @include texte($taille:14px);
+            @include texte($taille:14px,$align:center);
         }
     }
     .contact{
@@ -57,6 +64,9 @@ footer{
                 text-decoration: underline;
             }
         }
+        @media(max-width:$width-tablette){
+            align-items: center;
+        }
     }
     .droit{
         width: 100% !important;
@@ -68,6 +78,7 @@ footer{
         max-height: 500px;
         .feuille{
             transform: translateY(0px);
+            opacity: 1;
         }
     }
 }

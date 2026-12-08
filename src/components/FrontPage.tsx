@@ -29,28 +29,28 @@ export default function FrontPage({id,children,footer}: {id?: string; children: 
     useScrollNavigation({ onNext: nextPage, onPrevious: previousPage });
 
     return(
-        <div className="page" id={id}>
-      <div className="papier">
-        <div className="slide">
-          <div className="container-fleche">
-            <div className="fleche-precedente">
-              {!isFirst && <Fleche onClick={previousPage} />}
+      <div className="page" id={id}>
+        <div className="papier">
+          <div className="slide">
+            <div className="container-fleche">
+              <div className="fleche-precedente">
+                {!isFirst && <Fleche onClick={previousPage} />}
+              </div>
+              <div className="fleche-suivante">
+                {!isLast && <Fleche onClick={nextPage} />}
+              </div>
             </div>
-            <div className="fleche-suivante">
-              {!isLast && <Fleche onClick={nextPage} />}
-            </div>
+            <motion.div 
+              className="wrapper" 
+              initial={{opacity: 0, y: 50}} 
+              animate={{opacity: 1, y: 0}} 
+              transition={{duration: 0.5}}
+            >
+              {children}
+            </motion.div>
           </div>
-          <motion.div 
-            className="wrapper" 
-            initial={{opacity: 0, y: 50}} 
-            animate={{opacity: 1, y: 0}} 
-            transition={{duration: 0.5}}
-          >
-            {children}
-          </motion.div>
           {footer}
         </div>
-      </div>
     </div>
     )
 }
