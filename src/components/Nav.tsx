@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation';
 import {links} from '@/lib/pages';
 
 export default function Nav() {
-  const ul = useRef<HTMLUListElement>(null);
+  const menu_desktop = useRef<HTMLUListElement>(null);
   const selecteur = useRef<HTMLSpanElement>(null);
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -20,7 +20,7 @@ export default function Nav() {
   // mettre à jour la position et la largeur du sélecteur lorsque l'index actif change, afin que le sélecteur suive le lien actif.
   useLayoutEffect(() => {
     const sel = selecteur.current;
-    const li = ul.current?.querySelectorAll('li')[active];
+    const li = menu_desktop.current?.querySelectorAll('li')[active];
     if (!sel || !li) return;
 
     sel.style.width = `${li.offsetWidth}px`;
@@ -30,7 +30,7 @@ export default function Nav() {
   return (
     <nav className="wrapper">
       <div className="nav-logo"><Logo /></div>
-      <ul ref={ul} className="menu-desktop">
+      <ul ref={menu_desktop} className="menu-desktop">
         <span className="nav-selecteur" ref={selecteur}></span>
         {links.map((link,i) => (
           <li key={link.href}>
@@ -46,7 +46,7 @@ export default function Nav() {
             <span></span>
             <span></span>
           </div>
-          <ul ref={ul} className="menu-mobile">
+          <ul className="menu-mobile">
             {links.map((link,i) => (
               <li key={link.href}>
                 <Link href={link.href} className={active === i ? 'active' : ''} onClick={() => setIsOpen(false)}>
