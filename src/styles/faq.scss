@@ -92,5 +92,8 @@
                 }
             }
         }
+        @media(max-width:$width-tablette){
+            width:100%;
+        }
     }
 }
