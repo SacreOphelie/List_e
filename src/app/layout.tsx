@@ -1,6 +1,7 @@
 import "@/styles/style.scss";
 import Nav from "@/components/Nav";
 import Curseur from "@/components/Curseur";
+import YbugWidget from "@/components/YbugWidget";
 
 export const metadata = {
   title: "List.e",
@@ -13,7 +14,11 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
       <body>
         <Curseur />
         <header><Nav /></header>
-        <main>{children}</main>
+        <main>
+          <YbugWidget>
+          {children}
+        </YbugWidget>
+        </main>
       </body>
     </html>
   );
