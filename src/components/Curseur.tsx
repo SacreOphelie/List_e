@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 export default function Curseur() {
-  const cursorRef = useRef(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
   const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
@@ -11,18 +11,19 @@ export default function Curseur() {
     if (!cursor) return;
 
     // Déplacement du curseur personnalisé
-    const onMouseMove = (e) => {
+    const onMouseMove = (e: MouseEvent) => {
       cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
     };
 
     // Détection du survol des éléments interactifs
-    const onMouseOver = (e) => {
-      if (e.target.closest('a, button, input, textarea, [role="button"], .choice,.question,.menu-burger')) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
-      }
-    };
+    const onMouseOver = (e: MouseEvent) => {
+        const target = e.target as Element | null;
+        setIsHovering(
+          !!target?.closest(
+            'a, button, input, textarea, [role="button"], .choice, .question, .menu-burger'
+          )
+        );
+      };
 
     window.addEventListener('mousemove', onMouseMove);
     document.addEventListener('mouseover', onMouseOver);

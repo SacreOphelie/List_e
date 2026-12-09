@@ -17,7 +17,7 @@ export default async function Themes() {
             const firstImage = theme.themeImages?.[0];
             const imageUrl = firstImage
               ? `${process.env.API_URL}/images/themes/${firstImage.imagePath}`
-              : null;
+              : undefined;
             return (
               <CardTheme
                 key={theme.id}

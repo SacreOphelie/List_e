@@ -3,7 +3,15 @@
 import Link from 'next/link';
 import "@/styles/button.scss";
 
-const Button = ({ text = "Bouton", url="/", className = "primary-button", type = "submit", onClick = () => {} }) => {
+type ButtonProps = {
+  text?: string;
+  url?: string;
+  className?: string;
+  type?: "button" | "submit" | "reset";
+  onClick?: () => void;
+};
+
+const Button = ({ text = "Bouton", url = "/", className = "primary-button", type = "submit",onClick = () => {}, }: ButtonProps) => {
 	if(url)
 	{
 		return (
