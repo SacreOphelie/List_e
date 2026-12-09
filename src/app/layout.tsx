@@ -1,6 +1,7 @@
 import "@/styles/style.scss";
 import Nav from "@/components/Nav";
 import Curseur from "@/components/Curseur";
+import MarkerIO from '@/components/MarkerIO';
 
 export const metadata = {
   title: "List.e",
@@ -14,6 +15,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <Curseur />
         <header><Nav /></header>
         <main>{children}</main>
+        {process.env.NEXT_PUBLIC_MARKER_PROJECT_ID && <MarkerIO />}
       </body>
     </html>
   );
