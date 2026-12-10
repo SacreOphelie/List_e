@@ -67,6 +67,7 @@ nav{
         position:relative;
         z-index:$z-index-low;
         transition: opacity 0.4s $gentle;
+        @include ombre($height:50px);
         .icone-compte{
             width:50px;
             height:50px;
@@ -89,7 +90,13 @@ nav{
                 width:136.5px;
             }
         }
-        @include ombre($height:50px);
+        @media(max-width:$width-tablette){
+            &:hover{
+                .icone-compte{
+                    width:50px;
+                }
+            }
+        }
     }
     .nav-burger{
         display:flex;
@@ -145,9 +152,13 @@ nav{
             justify-content: center;
             align-items: center;
             list-style:none;
+            li{
+                display:flex;
+                align-items:center;
+            }
             a{
                 opacity:0;
-                @include texte($couleur:$couleur-claire);
+                @include texte($couleur:$couleur-claire,$align:center,$weight:600);
                 transition: opacity 0.4s $gentle;
             }
         }
@@ -159,6 +170,9 @@ nav{
                 a{
                     opacity:1;
                 }
+            }
+            @media(max-width:$width-mobile){
+                max-height: 220px;
             }
         }
     }

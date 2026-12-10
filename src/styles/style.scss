@@ -34,6 +34,9 @@ body,a,button,input,textarea,select {
         h1{
             @include titre();
         }
+        @media(max-width:$width-mobile){
+            border-radius: $border-radius-medium;
+        }
     }
 }
 .slide{
@@ -77,6 +80,10 @@ body,a,button,input,textarea,select {
 #logo{
     width: fit-content;
     height: 30px;
+    @media(max-width:$width-mobile
+    ){
+        height: 25px;
+    }
     .primaire{
         fill:$couleur-primaire;
     }
