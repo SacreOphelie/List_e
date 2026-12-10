@@ -26,6 +26,9 @@
         p{
             @include bouton();
         }
+        @media(max-width:$width-mobile){
+            padding-top:15px;
+        }
     }
     @include ombre();
 }

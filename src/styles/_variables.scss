@@ -39,13 +39,18 @@
     font-weight: 400;
     color: $couleur-sombre;
     height:30px;
+    line-height: 2;
     text-decoration: none;
     @media(max-width:$width-ipad){
         font-size: $taille - 2px;
         height:25px;
     }
+    @media(max-width:$width-mobile){
+        height:fit-content;
+        line-height: 1;
+    }
 }
-@mixin ecriture($taille: 20px,$align: center){
+@mixin ecriture($taille: 20px,$align: left){
     font-family: 'Borel', sans-serif;
     font-size: $taille;
     text-align: $align;
@@ -53,6 +58,7 @@
     font-weight: 400;
     color: $couleur-sombre;
     text-decoration: none;
+    line-height: 1.5;
     @media(max-width:$width-ipad){
         font-size: $taille - 2px;
     }
@@ -84,6 +90,7 @@
 @mixin border($color: $couleur-sombre, $width : 1px, $style: solid){
     border: $width $style $color;
 }
+
 // Couleurs
 
 $couleur-primaire:#FD572F;

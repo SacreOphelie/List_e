@@ -93,7 +93,7 @@
                     transition: transform 0.2s $gentle;
                 }
                 h4{
-                    @include ecriture();
+                    @include ecriture($align:center);
                     height:30px;
                 }
 

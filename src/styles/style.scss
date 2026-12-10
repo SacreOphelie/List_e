@@ -8,6 +8,9 @@ body,a,button,input,textarea,select {
     cursor:none !important;
     @media(max-width:$width-tablette){
         cursor:auto !important;
+        a{
+            cursor:pointer !important;
+        }
     }
 }
 
@@ -56,6 +59,7 @@ body,a,button,input,textarea,select {
         align-items: center;
         justify-content: space-between;
         padding:0 $padding-large;
+        z-index:$z-index-high;
         .illu-fleche{
             position:relative;
             height:40px;
@@ -64,6 +68,13 @@ body,a,button,input,textarea,select {
         }
         .fleche-precedente .illu-fleche {
             transform: rotate(180deg);
+        }
+    }
+    @media(max-width:$width-mobile){
+        padding-top: 150px;
+        .container-fleche{
+            bottom: $padding-medium;
+            padding:0 $padding-medium;
         }
     }
 }

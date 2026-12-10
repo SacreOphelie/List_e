@@ -29,6 +29,10 @@ export default function Home() {
             <Cadeau />
             <Image src="/images/Mobile.png" alt="phone" width={300} height={400} />
           </div>
+            <div className="responsive-mobile">
+              <div className="plus"></div>
+              <div className="smiley"></div>
+            </div>
           <p className="sous-texte">* Ce que vous n'aurez plus jamais besoin d'écrire</p>
         </div>
     </FrontPage>

@@ -36,6 +36,7 @@
                         width 0.5s $gentle;
             }
             .choice{
+                cursor:pointer;
                 padding:$padding-small;
                 position:relative;
                 z-index:$z-index-medium;
