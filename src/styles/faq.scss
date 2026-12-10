@@ -78,7 +78,6 @@
             background-position: 0 var(--decalage);
             padding-bottom: $padding-xlarge;
             .question {
-                cursor: pointer;
                 position: relative;
                 z-index: $z-index-low;
                 p{
