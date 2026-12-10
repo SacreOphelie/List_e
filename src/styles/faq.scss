@@ -12,12 +12,22 @@
         right: -60px;
         z-index: $z-index-under;
         transform: rotate(25deg);
+        @media(max-width:$width-mobile){
+            height: 80px;
+            top: -50px;
+            right: -40px;
+        }
     }
     .illu-rond{
         height: 100px;
         bottom: -50px;
         left: -40px;
         z-index: $z-index-under;
+         @media(max-width:$width-mobile){
+            height: 80px;
+            bottom: -50px;
+            left: -30px;
+        }
     }
     .feuille-faq{
         --ligne: 35px;
@@ -44,6 +54,11 @@
             }
             @media (max-width: $width-ipad) {
                 .ellipse:nth-child(n + 11) {
+                    display: none;
+                }
+            }
+            @media (max-width: $width-mobile) {
+                .ellipse:nth-child(n + 6) {
                     display: none;
                 }
             }

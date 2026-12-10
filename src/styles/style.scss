@@ -179,6 +179,14 @@ body,a,button,input,textarea,select {
             height:8px;
         }
     }
+    @media(max-width:$width-mobile){
+        text-decoration: underline 8px rgba($couleur-secondaire, 1) !important;
+        text-underline-offset: -5px;
+        text-decoration-skip-ink: none;
+        &::before{
+            display:none;
+        }
+    }
 }
 
 .cursor{
