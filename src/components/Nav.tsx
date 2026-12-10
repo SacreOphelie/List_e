@@ -29,7 +29,7 @@ export default function Nav() {
 
   return (
     <nav className="wrapper">
-      <div className="nav-logo"><Logo /></div>
+      <Link href="/" className="nav-logo"><Logo /></Link>
       <ul ref={menu_desktop} className="menu-desktop">
         <span className="nav-selecteur" ref={selecteur}></span>
         {links.map((link,i) => (
