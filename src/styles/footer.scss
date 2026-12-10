@@ -53,6 +53,10 @@ footer{
         p{
             @include texte($taille:14px,$align:center);
         }
+        @media(max-width:$width-mobile){
+            flex-direction: column;
+            gap: $gap-small;
+        }
     }
     .contact{
         display: flex;
@@ -66,6 +70,9 @@ footer{
         }
         @media(max-width:$width-tablette){
             align-items: center;
+        }
+        @media(max-width:$width-mobile){
+            align-items: flex-start;
         }
     }
     .droit{
