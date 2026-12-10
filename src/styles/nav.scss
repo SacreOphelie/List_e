@@ -9,6 +9,7 @@ nav{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap:$gap-small;
     &:has(.menu-burger.active){
         align-items: flex-start;
     }
