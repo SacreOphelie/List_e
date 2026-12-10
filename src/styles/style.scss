@@ -6,6 +6,9 @@
 
 body,a,button,input,textarea,select {
     cursor:none !important;
+    @media(max-width:$width-tablette){
+        cursor:auto !important;
+    }
 }
 
 .page {
@@ -17,7 +20,9 @@ body,a,button,input,textarea,select {
     z-index: $z-index-nul;
     .papier{
         width: 100%;
-        overflow: hidden;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         position: relative;
         height: 100%;
         border-radius: $border-radius-large;
@@ -29,14 +34,6 @@ body,a,button,input,textarea,select {
         h1{
             @include titre();
         }
-    }
-    @media(max-width:$width-tablette){
-    .papier {
-        overflow-x: hidden;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        background-attachment: local; // le grain défile avec le contenu
-    }
     }
 }
 .slide{
@@ -164,7 +161,7 @@ body,a,button,input,textarea,select {
     }
 }
 
-.cursor {
+.cursor{
     width: 30px;
     height: 30px;
     position: fixed;
@@ -201,6 +198,9 @@ body,a,button,input,textarea,select {
                 }
             }
         }
+    }
+    @media(max-width:$width-tablette){
+        display:none;
     }
 }
 
