@@ -74,7 +74,9 @@ body,a,button,input,textarea,select {
         padding-top: 150px;
         .container-fleche{
             bottom: $padding-medium;
-            padding:0 $padding-medium;
+            padding:0;
+            width:90%;
+            margin: 0 auto;
         }
     }
 }
