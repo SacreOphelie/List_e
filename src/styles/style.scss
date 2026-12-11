@@ -147,7 +147,7 @@ a{
   inset: 0;
   pointer-events: none;
 //   overflow: hidden;
-  z-index: 0;
+  z-index: $z-index-nul;
   .fond-illu {
     position: absolute;
     display: inline-flex;

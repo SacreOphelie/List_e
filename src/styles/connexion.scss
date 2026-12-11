@@ -1,5 +1,21 @@
-#connexion{
+#connexion,#inscription{
     .container-fleche{
         display:none;
+    }
+    .wrapper{
+        gap:$gap-large;
+    }
+    .return{
+        display:flex;
+        align-items:center;
+        gap:$gap-xsmall;
+        .illu-fleche{
+            position:relative !important;
+            height:20px;
+            transform:rotate(180deg);
+        }
+        p{
+            @include texte($weight:600);
+        }
     }
 }
