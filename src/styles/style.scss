@@ -14,6 +14,10 @@ body,a,button,input,textarea,select {
     }
 }
 
+a{
+    text-decoration:none;
+}
+
 .page {
     background-color: $couleur-primaire;
     width: 100vw;

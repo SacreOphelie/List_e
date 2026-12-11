@@ -8,7 +8,7 @@ import { useRef,useLayoutEffect,useState } from 'react';
 import { usePathname } from 'next/navigation';
 import {links} from '@/lib/pages';
 
-export default function Nav() {
+export default function NavPublic() {
   const menu_desktop = useRef<HTMLUListElement>(null);
   const selecteur = useRef<HTMLSpanElement>(null);
   const pathname = usePathname();
@@ -39,7 +39,7 @@ export default function Nav() {
         ))}
       </ul>
       <div className="nav-burger">
-        <div className="nav-compte"><IconeCompte /></div>
+        <Link href="/connexion" className="nav-compte"><IconeCompte /></Link>
         <div className={isOpen ? "menu-burger active" : "menu-burger"}>
           <div className={isOpen ? "span-burger active" : "span-burger"} onClick={() => setIsOpen(!isOpen)}>
             <span></span>

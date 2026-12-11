@@ -1,5 +1,4 @@
 import "@/styles/style.scss";
-import Nav from "@/components/Nav";
 import Curseur from "@/components/Curseur";
 import YbugWidget from "@/components/YbugWidget";
 
@@ -13,12 +12,9 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
     <html lang="fr">
       <body>
         <Curseur />
-        <header><Nav /></header>
-        <main>
-          <YbugWidget>
+        <YbugWidget>
           {children}
         </YbugWidget>
-        </main>
       </body>
     </html>
   );
