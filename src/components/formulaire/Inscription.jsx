@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { createUser } from "@/lib/getUsers";
+import Input from "@/components/formulaire/Input";
+import PrimaryButton from "@/components/PrimaryButton";
 
 export default function InscriptionForm() {
   const [errors, setErrors] = useState({});
@@ -30,18 +32,11 @@ export default function InscriptionForm() {
   return (
     <form onSubmit={handleSubmit}>
         {message && <p>{message}</p>}
-      <input name="firstName" placeholder="Prénom" />
-      {errors.firstName && <p>{errors.firstName}</p>}
-
-      <input name="lastName" placeholder="Nom" />
-      {errors.lastName && <p>{errors.lastName}</p>}
-
-      <input name="email" type="email" placeholder="Email" />
-      {errors.email && <p>{errors.email}</p>}
-
-      <input name="plainPassword" type="password" placeholder="Mot de passe" />
-      {errors.plainPassword && <p>{errors.plainPassword}</p>}
-      <button type="submit">Créer mon compte</button>
+      <Input name="firstName" placeholder="Prénom" error={errors.firstName} />
+      <Input name="lastName" placeholder="Nom" error={errors.lastName} />
+      <Input name="email" type="email" placeholder="Email" error={errors.email} />
+      <Input name="plainPassword" type="password" placeholder="Mot de passe" error={errors.plainPassword} />
+      <PrimaryButton type="submit">Créer mon compte</PrimaryButton>
     </form>
   );
 }
