@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { createUser, RegisterResult } from "@/lib/getUsers";
+import { createUser } from "@/lib/getUsers";
 
 export default function InscriptionForm() {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     
-    const result: RegisterResult = await createUser({
+    const result = await createUser({
         email: String(form.get("email")),
         plainPassword: String(form.get("plainPassword")),
         firstName: String(form.get("firstName")),
@@ -23,7 +23,6 @@ export default function InscriptionForm() {
         setMessage("Votre compte a été créé avec succès. Vous pouvez maintenant vous connecter.");
         return;
     }
-
     setMessage(undefined);
     setErrors(result.errors);
   }

@@ -18,7 +18,7 @@ export default function Inscription(){
                 </Link>
                 <h1 className="underline">Créer un compte</h1>
                 <div className="formulaire">
-                    <p className="texte-connexion">Déjà un compte ?<Link href="/connexion"><span>Se connecter</span></Link></p>
+                    <p className="texte-connexion">Déjà un compte ?<Link href="/connexion"><span> Se connecter</span></Link></p>
                     <div className="formulaire-inscription">
                         <InscriptionForm />
                     </div>

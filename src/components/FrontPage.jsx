@@ -6,7 +6,8 @@ import {motion} from "motion/react";
 import {links} from "@/lib/pages";
 import {useScrollNavigation} from "@/hooks/useScrollNavigation";
 
-export default function FrontPage({id,children,footer}: {id?: string; children: React.ReactNode;footer?: React.ReactNode;}){
+/** @param {{ id?: string, children: import("react").ReactNode, footer?: import("react").ReactNode }} props */
+export default function FrontPage({id = "",children,footer = <></>}){
     const router = useRouter();
     const pathname = usePathname();
 
@@ -29,7 +30,7 @@ export default function FrontPage({id,children,footer}: {id?: string; children: 
     useScrollNavigation({ onNext: nextPage, onPrevious: previousPage });
 
     return(
-      <div className="page" id={id}>
+      <div className="page" id={id || undefined}>
         <div className="papier">
           <div className="slide">
             <div className="container-fleche">

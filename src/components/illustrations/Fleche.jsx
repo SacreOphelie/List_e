@@ -1,4 +1,4 @@
-export default function Fleche({onClick}:{onClick:()=>void}){
+export default function Fleche({onClick}){
     return(
         <div className="illu-fleche illus" onClick={onClick}>
             <svg id="flèche" xmlns="http://www.w3.org/2000/svg" viewBox="180 0 500 442.06">

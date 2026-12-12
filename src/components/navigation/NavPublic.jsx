@@ -9,8 +9,8 @@ import { usePathname } from 'next/navigation';
 import {links} from '@/lib/pages';
 
 export default function NavPublic() {
-  const menu_desktop = useRef<HTMLUListElement>(null);
-  const selecteur = useRef<HTMLSpanElement>(null);
+  const menu_desktop = useRef(null);
+  const selecteur = useRef(null);
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 

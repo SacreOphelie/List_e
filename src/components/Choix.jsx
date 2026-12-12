@@ -4,7 +4,6 @@ import { useState,useLayoutEffect,useRef } from "react";
 import {motion} from "motion/react";
 import Step from "@/components/Step";
 
-type Choix = "createur" | "visiteur";
 const StepDataCrea = [
     { titre: "Créez un compte", texte: "Accédez à votre espace personnel en quelques secondes pour centraliser toutes vos envies et gérer vos listes en toute sérénité." },
     { titre: "Créez votre première liste", texte: "Donnez un nom à votre événement et structurez vos envies en un clin d'œil selon l'occasion (Noël, anniversaire, mariage, baptême...)." },
@@ -21,9 +20,9 @@ const StepDataVisiteur = [
 
 export default function Choix() {
     const [choix,setChoix] = useState("createur");
-    const createurRef = useRef<HTMLDivElement>(null);
-    const visiteurRef = useRef<HTMLDivElement>(null);
-    const spanRef = useRef<HTMLSpanElement>(null);
+    const createurRef = useRef(null);
+    const visiteurRef = useRef(null);
+    const spanRef = useRef(null);
 
     useLayoutEffect(() => {
         const updateSpan = () => {

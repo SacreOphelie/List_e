@@ -31,6 +31,9 @@
         border-radius:$border-radius-medium;
         @include border();
         padding: $padding-large $padding-medium;
+        display:flex;
+        flex-direction:column;
+        gap:$gap-medium;
         .texte-connexion{
             @include texte($weight:600);
             span{

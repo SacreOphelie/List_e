@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Cadeau from "@/components/illustrations/Cadeau";
 import Rond from "@/components/illustrations/Rond";
 import Shine from "@/components/illustrations/Shine";
@@ -9,22 +8,9 @@ const Illustrations = {
   rond: Rond,
   shine: Shine,
   etoile: Etoile,
-} as const;
+};
 
-type IlluType = keyof typeof Illustrations;
-type IlluPalette = "primaire" | "secondaire";
-
-interface Illu {
-  id: string;
-  type: IlluType;
-  top: string;
-  left: string;
-  size: number;
-  rotate?: number;
-  color?: IlluPalette;
-}
-
-const Illus: Illu[] = [
+const Illus = [
   { id: "1", type: "shine", top: "30%", left: "0%", size: 35, rotate: 180, color: "secondaire" },
   { id: "2", type: "etoile", top: "62%", left: "4%", size: 35, rotate: -39, color: "primaire" },
   { id: "3", type: "rond", top: "99%", left: "0%", size: 30, rotate: -19, color: "secondaire" },
@@ -50,7 +36,7 @@ const items = Illus.map(({ id, type, top, left, size, rotate = 0, color = "prima
     height: size,
     transform: `translate(-50%, -50%) rotate(${rotate}deg)`,
     "--illu-color": `var(--couleur-${color})`,
-  } as CSSProperties,
+  },
 }));
 
 export default function FondIllu() {
