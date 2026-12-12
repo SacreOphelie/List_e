@@ -5,20 +5,23 @@ import Fleche from "@/components/illustrations/Fleche";
 import {useRouter} from "next/navigation";
 import "@/styles/connexion.scss";
 import Link from "next/link";
+import InscriptionForm from "@/components/formulaire/Inscription";
 
 export default function Inscription(){
     const router = useRouter();
     return(
         <FrontPage id="inscription">
-            <div className="return">
-                <Fleche onClick={() => router.back()} />
-                <p>Retour au site</p>
-            </div>
-            <h1 className="underline">Inscription</h1>
-            <div className="formulaire">
-                <p>Déjà un compte ?<Link href="/connexion">Se connecter</Link></p>
-                <div className="formulaire-inscription">
-                    
+            <div className="mini-wrapper">
+                <Link href="/" className="return">
+                    <Fleche onClick={() => router.back()} />
+                    <p>Retour au site</p>
+                </Link>
+                <h1 className="underline">Créer un compte</h1>
+                <div className="formulaire">
+                    <p className="texte-connexion">Déjà un compte ?<Link href="/connexion"><span>Se connecter</span></Link></p>
+                    <div className="formulaire-inscription">
+                        <InscriptionForm />
+                    </div>
                 </div>
             </div>
         </FrontPage>

@@ -2,13 +2,18 @@
     .container-fleche{
         display:none;
     }
-    .wrapper{
+    .mini-wrapper{
+        display:flex;
+        flex-direction:column;
         gap:$gap-large;
+        align-items:center;
     }
     .return{
         display:flex;
         align-items:center;
         gap:$gap-xsmall;
+        width:fit-content;
+        align-self:flex-start;
         .illu-fleche{
             position:relative !important;
             height:20px;
@@ -16,6 +21,24 @@
         }
         p{
             @include texte($weight:600);
+        }
+    }
+    .formulaire{
+        background-color:$couleur-claire;
+        width:100%;
+        position:relative;
+        @include ombre($x:10px,$y:10px);
+        border-radius:$border-radius-medium;
+        @include border();
+        padding: $padding-large $padding-medium;
+        .texte-connexion{
+            @include texte($weight:600);
+            span{
+                @include underline($width: 5px,$offset: -3px);
+            } 
+        }
+        p{
+            @include texte();
         }
     }
 }

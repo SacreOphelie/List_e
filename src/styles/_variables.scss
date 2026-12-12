@@ -91,6 +91,12 @@
     border: $width $style $color;
 }
 
+@mixin underline($color: $couleur-secondaire, $width : 8px, $style: solid, $offset: -5px){
+    text-decoration: underline $width rgba($color, 0.5);
+    text-underline-offset: $offset;
+    text-decoration-skip-ink: none;
+}
+
 // Couleurs
 
 $couleur-primaire:#FD572F;

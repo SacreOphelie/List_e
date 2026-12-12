@@ -20,7 +20,7 @@ const StepDataVisiteur = [
 ];
 
 export default function Choix() {
-    const [choix,setChoix] = useState<Choix>("createur");
+    const [choix,setChoix] = useState("createur");
     const createurRef = useRef<HTMLDivElement>(null);
     const visiteurRef = useRef<HTMLDivElement>(null);
     const spanRef = useRef<HTMLSpanElement>(null);

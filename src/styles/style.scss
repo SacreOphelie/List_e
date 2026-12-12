@@ -16,6 +16,7 @@ body,a,button,input,textarea,select {
 
 a{
     text-decoration:none;
+    color:inherit;
 }
 
 .page {
@@ -91,6 +92,15 @@ a{
     transition: width 0.4s $gentle;
     @media(max-width:$width-portable){
         width:90%;
+    }
+}
+
+.mini-wrapper{
+    width:1000px;
+    margin: 0 auto;
+    transition: width 0.4s $gentle;
+    @media(max-width:$width-portable){
+        width:100%;
     }
 }
 // Logo

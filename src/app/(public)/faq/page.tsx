@@ -20,7 +20,7 @@ export default function FAQ() {
   return (
     <FrontPage id="faq" footer={<Footer />}>
         <h1 className="underline">FAQ</h1>
-        <div className="feuille-faq">
+        <div className="feuille-faq mini-wrapper">
         <Cadeau />
         <Rond />
           <div className="container-ellipse">
