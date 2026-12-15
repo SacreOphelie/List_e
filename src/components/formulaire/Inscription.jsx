@@ -32,11 +32,14 @@ export default function InscriptionForm() {
   return (
     <form onSubmit={handleSubmit}>
         {message && <p>{message}</p>}
-      <Input name="firstName" placeholder="Prénom" error={errors.firstName} />
-      <Input name="lastName" placeholder="Nom" error={errors.lastName} />
+      <div className="form-row">
+        <Input name="lastName" placeholder="Nom" error={errors.lastName} />
+        <Input name="firstName" placeholder="Prénom" error={errors.firstName} />
+      </div>
       <Input name="email" type="email" placeholder="Email" error={errors.email} />
       <Input name="plainPassword" type="password" placeholder="Mot de passe" error={errors.plainPassword} />
-      <PrimaryButton type="submit" text="Créer mon compte" />
+      <Input name="plainPasswordConfirm" type="password" placeholder="Confirmer le mot de passe" error={errors.plainPasswordConfirm} />
+      <PrimaryButton type="submit" text="Suivant" />
     </form>
   );
 }

@@ -258,15 +258,42 @@ a{
 
 // Apparence des éléments de formulaire
 form{
+    display:flex;
+    flex-direction:column;
+    gap:$gap-medium;
     .form-group{
         display:flex;
         border-bottom:1px solid $couleur-sombre;
+        width:100%;
+        padding: $padding-small;
+        .eye-mdp{
+            height:20px;
+            .icones{
+                width:25px;
+                path{
+                    fill:$couleur-sombre;
+                }
+            }
+            
+        }
+    }
+    .form-row{
+        display:flex;
+        gap:$gap-medium;
     }
     input{
         appearance:none;
+        width:100%;
         border:none;
         outline:none;
         background-color:transparent;
         @include texte();
+        &::placeholder{
+            @include texte();
+        }
+    }
+    .primary-button{
+        margin-top:$gap-medium;
+        align-self:flex-end;
     }
 }

@@ -10,13 +10,18 @@ export default function Connexion(){
     const router = useRouter();
     return(
         <FrontPage id="connexion">
-            <div className="return">
-                <Fleche onClick={() => router.back()} />
-                <p>Retour au site</p>
-            </div>
-            <h1 className="underline">Connexion</h1>
-            <div className="formulaire">
-                <p>Pas de compte ? <Link href="/inscription">Créer un compte</Link></p>
+            <div className="mini-wrapper">
+                <Link href="/" className="return">
+                    <Fleche onClick={() => router.back()} />
+                    <p>Retour au site</p>
+                </Link>
+                <h1 className="underline">Connexion</h1>
+                <div className="formulaire">
+                    <p className="texte-connexion">Pas de compte ?<Link href="/inscription"><span> Créer un compte</span></Link></p>
+                    <div className="formulaire-connexion">
+                        {/* <InscriptionForm /> */}
+                    </div>
+                </div>
             </div>
         </FrontPage>
     )

@@ -37,8 +37,5 @@
                 @include underline($width: 5px,$offset: -3px);
             } 
         }
-        p{
-            @include texte();
-        }
     }
 }

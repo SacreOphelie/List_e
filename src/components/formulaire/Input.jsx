@@ -1,4 +1,6 @@
 import {useState} from "react";
+import EyeVisible from "@/components/icones/EyeVisible";
+import EyeHidden from "@/components/icones/EyeHidden";
 
 export default function Input({ type, value, checked, onChange, error = false, ...props})
 {
@@ -19,7 +21,7 @@ export default function Input({ type, value, checked, onChange, error = false, .
                 />
                 {type === "password" && (
                     <div className="eye-mdp" onClick={() => setPasswordVisible(!passwordVisible)}>
-                        {passwordVisible ? <p>Cacher</p> : <p>Afficher</p>}
+                        {passwordVisible ? <EyeVisible /> : <EyeHidden />}
                     </div>
                 )}
             </div>
