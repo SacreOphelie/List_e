@@ -10,22 +10,24 @@ export default function Input({ type, value, checked, onChange, error = false, .
     return(
         <>  
             {/* Si le type est file le form-group est en display none */}
-            <div className="form-group" style={{ display: type === "file" ? "none" : "flex" }}>
-                <input
-                    type={inputType}
-                    value={type !== "file" && type !== "checkbox" ? value : undefined}
-                    checked={type === "checkbox" ? checked : undefined}
-                    onChange={onChange}
-                    className={error ? "input-error" : ""}
-                    {...props}
-                />
-                {type === "password" && (
-                    <div className="eye-mdp" onClick={() => setPasswordVisible(!passwordVisible)}>
-                        {passwordVisible ? <EyeVisible /> : <EyeHidden />}
-                    </div>
-                )}
+            <div className="form-column">
+                <div className="form-group" style={{ display: type === "file" ? "none" : "flex" }}>
+                    <input
+                        type={inputType}
+                        value={type !== "file" && type !== "checkbox" ? value : undefined}
+                        checked={type === "checkbox" ? checked : undefined}
+                        onChange={onChange}
+                        className={error ? "input-error" : ""}
+                        {...props}
+                    />
+                    {type === "password" && (
+                        <div className="eye-mdp" onClick={() => setPasswordVisible(!passwordVisible)}>
+                            {passwordVisible ? <EyeVisible /> : <EyeHidden />}
+                        </div>
+                    )}
+                </div>
+                {error && <p className="error-message">{error}</p>}
             </div>
-            {error && <p className="error-message">{error}</p>}
         </>
         
     )

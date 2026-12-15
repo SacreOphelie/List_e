@@ -274,12 +274,22 @@ form{
                     fill:$couleur-sombre;
                 }
             }
-            
         }
     }
     .form-row{
         display:flex;
         gap:$gap-medium;
+    }
+    .form-column{
+        display:flex;
+        flex-direction:column;
+        width:100%;
+        &:has(.error-message) .form-group{
+            border-bottom:1px solid $couleur-primaire;
+            input::placeholder{
+                color:$couleur-primaire;
+            }
+        }
     }
     input{
         appearance:none;
@@ -291,6 +301,11 @@ form{
         &::placeholder{
             @include texte();
         }
+    }
+    .error-message{
+        @include texte($couleur:$couleur-primaire);
+        padding: $padding-small;
+        padding-bottom: 0;
     }
     .primary-button{
         margin-top:$gap-medium;
