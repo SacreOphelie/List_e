@@ -257,3 +257,16 @@ a{
 }
 
 // Apparence des éléments de formulaire
+form{
+    .form-group{
+        display:flex;
+        border-bottom:1px solid $couleur-sombre;
+    }
+    input{
+        appearance:none;
+        border:none;
+        outline:none;
+        background-color:transparent;
+        @include texte();
+    }
+}

@@ -1,4 +1,4 @@
-import FrontPage from "@/components/FrontPage";
+import FrontPageScroll from "@/components/pages/FrontPageScroll";
 import Ellipse from "@/components/Ellipse";
 import "@/styles/faq.scss";
 import FAQComponent from "@/components/FAQComponent";
@@ -18,7 +18,7 @@ export default function FAQ() {
   
 
   return (
-    <FrontPage id="faq" footer={<Footer />}>
+    <FrontPageScroll id="faq" footer={<Footer />}>
         <h1 className="underline">FAQ</h1>
         <div className="feuille-faq mini-wrapper">
         <Cadeau />
@@ -36,6 +36,6 @@ export default function FAQ() {
             ))}
           </div>
         </div>
-    </FrontPage>
+    </FrontPageScroll>
   );
 }

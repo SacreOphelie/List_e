@@ -36,7 +36,7 @@ export default function InscriptionForm() {
       <Input name="lastName" placeholder="Nom" error={errors.lastName} />
       <Input name="email" type="email" placeholder="Email" error={errors.email} />
       <Input name="plainPassword" type="password" placeholder="Mot de passe" error={errors.plainPassword} />
-      <PrimaryButton type="submit">Créer mon compte</PrimaryButton>
+      <PrimaryButton type="submit" text="Créer mon compte" />
     </form>
   );
 }

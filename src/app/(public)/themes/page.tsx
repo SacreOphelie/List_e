@@ -1,4 +1,4 @@
-import FrontPage from "@/components/FrontPage";
+import FrontPageScroll from "@/components/pages/FrontPageScroll";
 import "@/styles/theme.scss";
 import CardTheme from "@/components/CardTheme";
 import { getThemes } from "@/lib/getThemes";
@@ -7,7 +7,7 @@ export default async function Themes() {
   const themes = await getThemes();
 
   return (
-    <FrontPage id="theme">
+    <FrontPageScroll id="theme">
         <div className="titre">
           <h1 className="underline">Thèmes</h1>
           <p>Associez une ambiance visuelle et une palette de couleurs uniques à vos listes pour les distinguer en un coup d'œil. </p>
@@ -28,6 +28,6 @@ export default async function Themes() {
             );
           })}
         </div>
-    </FrontPage>
+    </FrontPageScroll>
   );
 }

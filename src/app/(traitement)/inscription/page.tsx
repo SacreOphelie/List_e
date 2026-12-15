@@ -1,6 +1,6 @@
 "use client";
 
-import FrontPage from "@/components/FrontPage";
+import FrontPage from "@/components/pages/FrontPage";
 import Fleche from "@/components/illustrations/Fleche";
 import {useRouter} from "next/navigation";
 import "@/styles/connexion.scss";

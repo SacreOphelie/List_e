@@ -4,11 +4,11 @@ import AnimationBulles from "@/components/Bulles/Animation";
 import Image from "next/image";
 import Cadeau from "@/components/illustrations/Cadeau";
 import Rond from "@/components/illustrations/Rond";
-import FrontPage from "@/components/FrontPage";
+import FrontPageScroll from "@/components/pages/FrontPageScroll";
 
 export default function Home() {
   return (
-    <FrontPage id="home">
+    <FrontPageScroll id="home">
         <div className="left">
           <div className="sous-titre">
             <h2>Ne soyez plus jamais à court d'idées</h2>
@@ -35,6 +35,6 @@ export default function Home() {
             </div>
           <p className="sous-texte">* Ce que vous n'aurez plus jamais besoin d'écrire</p>
         </div>
-    </FrontPage>
+    </FrontPageScroll>
   );
 }

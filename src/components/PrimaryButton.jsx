@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import "@/styles/button.scss";
 
-const Button = ({ text = "Bouton", url = "/", className = "primary-button", type = "submit",onClick = () => {}, }) => {
+const Button = ({ text = "Bouton", url , className = "primary-button", type = "submit",onClick = () => {}, }) => {
 	if(url)
 	{
 		return (

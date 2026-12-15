@@ -7,7 +7,7 @@ import {links} from "@/lib/pages";
 import {useScrollNavigation} from "@/hooks/useScrollNavigation";
 
 /** @param {{ id?: string, children: import("react").ReactNode, footer?: import("react").ReactNode }} props */
-export default function FrontPage({id = "",children,footer = <></>}){
+export default function FrontPageScroll({id = "",children,footer = <></>}){
     const router = useRouter();
     const pathname = usePathname();
 
