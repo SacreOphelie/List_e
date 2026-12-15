@@ -307,8 +307,12 @@ form{
         padding: $padding-small;
         padding-bottom: 0;
     }
-    .primary-button{
-        margin-top:$gap-medium;
-        align-self:flex-end;
+    .container-btn{
+        display:flex;
+        margin-top: $padding-medium;
+        width:100%;
+        .right{
+            margin-left:auto;
+        }
     }
 }
