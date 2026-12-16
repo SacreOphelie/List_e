@@ -1,8 +1,8 @@
 "use client";
 
 import { useState,useLayoutEffect,useRef } from "react";
-import {motion} from "motion/react";
 import Step from "@/components/Step";
+import SwitchSpan from "@/components/SwitchSpan";
 
 const StepDataCrea = [
     { titre: "Créez un compte", texte: "Accédez à votre espace personnel en quelques secondes pour centraliser toutes vos envies et gérer vos listes en toute sérénité." },
@@ -18,45 +18,23 @@ const StepDataVisiteur = [
     { titre: "Réservez ou participez", texte: "Sélectionnez un cadeau ou proposez un budget pour coordonner vos achats avec les autres participants et éliminer le risque de doublon." }
 ];
 
+const options = [
+    { value: "createur", label: "Créateur" },
+    { value: "visiteur", label: "Visiteur" },
+];
+
 export default function Choix() {
-    const [choix,setChoix] = useState("createur");
-    const createurRef = useRef(null);
-    const visiteurRef = useRef(null);
-    const spanRef = useRef(null);
-
-    useLayoutEffect(() => {
-        const updateSpan = () => {
-            const cible = choix === "createur" ? createurRef.current : visiteurRef.current;
-            const span = spanRef.current;
-            if (!cible || !span) return;
-            span.style.width = `${cible.offsetWidth}px`;
-            span.style.transform = `translateX(${cible.offsetLeft}px)`;
-        };
-
-        updateSpan();
-    }, [choix]);
+    const [choix, setChoix] = useState("createur");
+    const steps = choix === "createur" ? StepDataCrea : StepDataVisiteur;
 
     return(
         <>
-            <div className="container-choice">
-                <span ref={spanRef}></span>
-                <div ref={createurRef} className={` choice ${choix === "createur" ? "active" : ""}`} onClick={() => setChoix("createur")}>Créateur</div>
-                <div ref={visiteurRef} className={` choice ${choix === "visiteur" ? "active" : ""}`} onClick={() => setChoix("visiteur")}>Visiteur</div>
+            <SwitchSpan options={options} value={choix} onChange={setChoix} />
+            <div key={choix} className={`container-${choix}`}>
+                {steps.map((step, i) => (
+                    <Step key={i} titre={step.titre} texte={step.texte} num={i + 1} />
+                ))}
             </div>
-            {choix === "createur" && (
-                <div className="container-createur">
-                    {StepDataCrea.map((step,i) => (
-                        <Step key={i} titre={step.titre} texte={step.texte} num={i+1} /> 
-                    ))}
-                </div>
-            )}
-            {choix === "visiteur" && (
-                <div className="container-visiteur">
-                    {StepDataVisiteur.map((step,i) => (
-                        <Step key={i} titre={step.titre} texte={step.texte} num={i+1} /> 
-                    ))}
-                </div>
-            )}
         </>
     )
 }

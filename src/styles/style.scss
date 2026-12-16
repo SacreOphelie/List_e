@@ -279,6 +279,9 @@ form{
     .form-row{
         display:flex;
         gap:$gap-medium;
+        p{
+            @include texte();
+        }
     }
     .form-column{
         display:flex;
@@ -307,6 +310,11 @@ form{
         padding: $padding-small;
         padding-bottom: 0;
     }
+    .container-visibility{
+        display:flex;
+        flex-direction:column;
+        gap:$gap-small;
+    }
     .container-btn{
         display:flex;
         margin-top: $padding-medium;
@@ -314,5 +322,37 @@ form{
         .right{
             margin-left:auto;
         }
+    }
+}
+
+// Composant SwitchSpan
+ .container-switch{
+    width:fit-content;
+    display:flex;
+    background-color:$couleur-claire;
+    border-radius:$border-radius-medium;
+    @include texte();
+    position:relative;
+    overflow:hidden;
+    // box-shadow: 0px 0px 10px $couleur-ombre;
+    gap:$gap-small;
+    .active{
+        color:$couleur-claire;
+    }
+    span{
+        width:100px;
+        height:100%;
+        background-color:$couleur-primaire;
+        position:absolute;
+        z-index:$z-index-low;
+        border-radius:$border-radius-medium;
+        transition: transform 0.5s $gentle,
+                width 0.5s $gentle;
+    }
+    .choice{
+        padding:$padding-small $padding-medium;
+        position:relative;
+        z-index:$z-index-medium;
+        transition: color 0.4s $gentle;
     }
 }

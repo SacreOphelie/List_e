@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createUser, emailExists } from "@/lib/getUsers";
 import Input from "@/components/formulaire/Input";
 import PrimaryButton from "@/components/PrimaryButton";
+import SwitchSpan from "@/components/SwitchSpan";
 
 const messageErrors = {
   lastName: "Le nom est requis.",
@@ -14,6 +15,11 @@ const messageErrors = {
   plainPasswordConfirm: "Les mots de passe ne correspondent pas.",
 };
 
+const visibilityOptions = [
+    { value: true, label: "Public" },
+    { value: false, label: "Privé" },
+];
+
 export default function InscriptionForm() {
 
   // Valeurs des champs 
@@ -23,6 +29,7 @@ export default function InscriptionForm() {
   const [plainPassword, setPlainPassword] = useState('');
   const [plainPasswordConfirm, setPlainPasswordConfirm] = useState('');
   const [profilePicture, setProfilePicture] = useState(null);
+  const [isPublic, setIsPublic] = useState(true);
 
   // Gestion des erreurs
   const [errors, setErrors] = useState({});
@@ -31,7 +38,7 @@ export default function InscriptionForm() {
   const [message, setMessage] = useState('');
 
   // Gestions des étapes du formulaire
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(2);
 
   // Gestion des erreurs
   function getError(field,value){
@@ -106,6 +113,7 @@ export default function InscriptionForm() {
         email,
         plainPassword,
         profilePictureFile: profilePicture,
+        isPublic,
       });
       if(!result.ok){
         // Erreurs
@@ -134,17 +142,26 @@ export default function InscriptionForm() {
             <Input name="plainPasswordConfirm" type="password" placeholder="Confirmer le mot de passe" error={errors.plainPasswordConfirm} onChange={(e) => { setPlainPasswordConfirm(e.target.value); clearError('plainPasswordConfirm'); }} onBlur={(e) => { setError('plainPasswordConfirm', e.target.value, messageErrors.plainPasswordConfirm); }} value={plainPasswordConfirm} />
           </>
       ) : (
-        <div className="form-row">
-          <label htmlFor="photo-profil">Photo de profil (2 Mo maximum)</label>
-          <Input
-            id="photo-profil"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={(e) => setProfilePicture(e.target.files?.[0] ?? null)}
-          />
-          {profilePicture && <p>Fichier choisi : {profilePicture.name}</p>}
-          {errors.profilePictureFile && <p className="error-message">{errors.profilePictureFile}</p>}
-        </div>
+        <>
+          <div className="form-row">
+            <Input
+              id="photo-profil"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(e) => setProfilePicture(e.target.files?.[0] ?? null)}
+            />
+            {profilePicture && <p>Fichier choisi : {profilePicture.name}</p>}
+            {errors.profilePictureFile && <p className="error-message">{errors.profilePictureFile}</p>}
+          </div>
+          <div className="form-row">
+            <div className="container-visibility">
+              <p><strong>Visibilité :</strong> 
+                {isPublic ? " Tous le monde peut voir votre compte" : " Une demande vous est envoyé pour chaque utilisateur"}
+              </p>
+              <SwitchSpan options={visibilityOptions} value={isPublic} onChange={setIsPublic} />
+            </div>
+          </div>
+        </>
       )}
       <div className="container-btn">
         {step === 2 && (
