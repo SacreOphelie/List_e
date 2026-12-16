@@ -135,7 +135,15 @@ export default function InscriptionForm() {
           </>
       ) : (
         <div className="form-row">
-          <Input name="profilePicture" type="file" placeholder="Photo de profil" id="photo-profil"/>      
+          <label htmlFor="photo-profil">Photo de profil (2 Mo maximum)</label>
+          <Input
+            id="photo-profil"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={(e) => setProfilePicture(e.target.files?.[0] ?? null)}
+          />
+          {profilePicture && <p>Fichier choisi : {profilePicture.name}</p>}
+          {errors.profilePictureFile && <p className="error-message">{errors.profilePictureFile}</p>}
         </div>
       )}
       <div className="container-btn">
