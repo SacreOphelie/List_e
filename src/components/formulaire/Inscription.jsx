@@ -11,6 +11,7 @@ const messageErrors = {
   email: "L'email est requis.",
   plainPassword: "Le mot de passe est requis.",
   passwordMismatch: "Les mots de passe ne correspondent pas.",
+  plainPasswordConfirm: "Les mots de passe ne correspondent pas.",
 };
 
 export default function InscriptionForm() {
@@ -33,11 +34,30 @@ export default function InscriptionForm() {
   // Gestions des étapes du formulaire
   const [step, setStep] = useState(1);
 
-  // Erreur si les champs sont vides ou si les mots de passe ne correspondent pas
-  function setError(field,value,errorMessage){
+  // Gestion des erreurs
+  function getError(field,value){
+    // Detecte les champs vides
     if(!value.trim()){
-      setErrors(prevErrors => ({ ...prevErrors, [field]: errorMessage }));
+      return messageErrors[field];
     }
+    // Detecte les erreurs email
+    if (field === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      return "L'email n'est pas valide.";
+    }
+    // Detecte les erreurs pour le mot de passe
+    if (field === "plainPassword" && !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(value)) {
+      return "Le mot de passe doit contenir au moins 8 caractères, dont une minuscule, une majuscule et un chiffre.";
+    }
+    // Detecte la correspondance du mot de passe
+    if (field === "plainPasswordConfirm" && value !== plainPassword) {
+      return messageErrors.passwordMismatch;
+    }
+    return null;
+  }
+
+  // Erreur si les champs sont vides ou si les mots de passe ne correspondent pas
+  function setError(field,value){
+    setErrors((prev) => ({ ...prev, [field]: getError(field, value) }));
   }
 
   // Enlevé les erreurs si les champs sont remplis
@@ -52,22 +72,12 @@ export default function InscriptionForm() {
 
     const erreurs = {};
 
-    if (!lastName.trim()){
-      erreurs.lastName = messageErrors.lastName;
-    }
-    if (!firstName.trim()){
-      erreurs.firstName = messageErrors.firstName;
-    }
-    if (!email){
-      erreurs.email = messageErrors.email;
-    }
-    if (!plainPassword){
-      erreurs.plainPassword = messageErrors.plainPassword;
-    }
+    const valeurs = { lastName, firstName, email, plainPassword, plainPasswordConfirm };
 
-    if (plainPassword !== plainPasswordConfirm){
-      erreurs.plainPasswordConfirm = messageErrors.passwordMismatch;
-    }
+    Object.entries(valeurs).forEach(([field, value]) => {
+      const erreur = getError(field, value);
+      if (erreur) erreurs[field] = erreur;
+    });
 
     // Si il y a des erreurs, on les affiche et on arrête l'exécution de la fonction
     if (Object.keys(erreurs).length > 0) {
@@ -102,7 +112,8 @@ export default function InscriptionForm() {
 
   return (
 
-    <form onSubmit={handleSubmit}>
+    // noValidate : Empêche le navigateur de valider le formulaire automatiquement, ce qui permet de gérer la validation côté client
+    <form onSubmit={handleSubmit} noValidate> 
         {message && <p>{message}</p>}
       {step === 1 ? (
           <>
