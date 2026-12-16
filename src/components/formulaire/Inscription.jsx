@@ -22,8 +22,7 @@ export default function InscriptionForm() {
   const [email, setEmail] = useState('');
   const [plainPassword, setPlainPassword] = useState('');
   const [plainPasswordConfirm, setPlainPasswordConfirm] = useState('');
-  const [test1, setTest1] = useState('');
-  const [test2, setTest2] = useState('');
+  const [profilePicture, setProfilePicture] = useState(null);
 
   // Gestion des erreurs
   const [errors, setErrors] = useState({});
@@ -105,7 +104,8 @@ export default function InscriptionForm() {
         lastName,
         firstName,
         email,
-        plainPassword
+        plainPassword,
+        profilePictureFile: profilePicture,
       });
       if(!result.ok){
         // Erreurs
@@ -134,9 +134,8 @@ export default function InscriptionForm() {
             <Input name="plainPasswordConfirm" type="password" placeholder="Confirmer le mot de passe" error={errors.plainPasswordConfirm} onChange={(e) => { setPlainPasswordConfirm(e.target.value); clearError('plainPasswordConfirm'); }} onBlur={(e) => { setError('plainPasswordConfirm', e.target.value, messageErrors.plainPasswordConfirm); }} value={plainPasswordConfirm} />
           </>
       ) : (
-          <div className="form-row">
-            <Input name="test1" placeholder="test"  value={test1} onChange={(e) => { setTest1(e.target.value); }} />
-            <Input name="test2" placeholder="test" value={test2} onChange={(e) => { setTest2(e.target.value); }} />
+        <div className="form-row">
+          <Input name="profilePicture" type="file" placeholder="Photo de profil" id="photo-profil"/>      
         </div>
       )}
       <div className="container-btn">
