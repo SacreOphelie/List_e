@@ -14,6 +14,13 @@ export type CreateUserResult = {
 export async function createUser(payload: Record<string, unknown>): Promise<CreateUserResult> {
   let res;
 
+  // On utilise FormData pour gérer l'upload de fichiers (photo de profil)
+  const formData = new FormData();
+  Object.entries(payload).forEach(([key, value]) => {
+    if (value) formData.append(key, value); // ignore les champs vides (ex. pas de photo)
+  });
+
+
   try {
     res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users`, {
       method: "POST",
@@ -21,7 +28,7 @@ export async function createUser(payload: Record<string, unknown>): Promise<Crea
         "Content-Type": "application/ld+json",
         Accept: "application/ld+json",
       },
-      body: JSON.stringify(payload),
+      body: formData,
     });
   } catch {
     // réseau coupé, API éteinte, CORS bloqué...
