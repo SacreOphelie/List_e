@@ -1,21 +1,5 @@
-export type RegisterPayload = {
-  email: string;
-  plainPassword: string;
-  firstName: string;
-  lastName: string;
-};
-
-export type Violation = {
-  propertyPath: string;
-  message: string;
-};
-
-export type RegisterResult =
-  | { ok: true }
-  | { ok: false; errors: Record<string, string>; general?: string };
-
-export async function createUser(payload: RegisterPayload): Promise<RegisterResult> {
-  let res: Response;
+export async function createUser(payload){
+  let res;
 
   try {
     res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users`, {
@@ -37,9 +21,9 @@ export async function createUser(payload: RegisterPayload): Promise<RegisterResu
 
   if (res.status === 422) {
     const data = await res.json();
-    const errors: Record<string, string> = {};
+    const errors = {};
 
-    for (const v of (data.violations ?? []) as Violation[]) {
+    for (const v of data.violations ?? []) {
       // on garde le premier message de chaque champ
       if (!errors[v.propertyPath]) errors[v.propertyPath] = v.message;
     }
@@ -49,4 +33,14 @@ export async function createUser(payload: RegisterPayload): Promise<RegisterResu
 
   console.error("Statut API :", res.status, await res.text());
   return { ok: false, errors: {}, general: "Une erreur est survenue, réessaie plus tard." };
+}
+
+export async function emailExists(email) {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/check-email`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
+  if (!res.ok) throw new Error("Vérification impossible");
+  return (await res.json()).exists;
 }

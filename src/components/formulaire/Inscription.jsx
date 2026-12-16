@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { createUser } from "@/lib/getUsers";
+import { createUser, emailExists } from "@/lib/getUsers";
 import Input from "@/components/formulaire/Input";
 import PrimaryButton from "@/components/PrimaryButton";
 
@@ -85,9 +85,17 @@ export default function InscriptionForm() {
       return;
     }
 
-    // Si il y a aucune erreur et que l'étape est 1, on passe à l'étape 2
+    // Si il y a aucune erreur et que l'email n'existe pas encore, on passe à l'étape 2
     if (step === 1) {
-      setStep(2);
+      try {
+        if (await emailExists(email)) {
+          setErrors({ email: "Cet email est déjà utilisé." });
+          return;
+        }
+        setStep(2);
+      } catch {
+        setMessage("Impossible de vérifier l'email. Veuillez réessayer.");
+      }
       return;
     }
 
@@ -114,7 +122,7 @@ export default function InscriptionForm() {
 
     // noValidate : Empêche le navigateur de valider le formulaire automatiquement, ce qui permet de gérer la validation côté client
     <form onSubmit={handleSubmit} noValidate> 
-        {message && <p>{message}</p>}
+      {message && <p className="error-message">{message}</p>}
       {step === 1 ? (
           <>
             <div className="form-row">
