@@ -10,9 +10,10 @@ export default function Input({ type, value, checked, onChange, error = false, .
     return(
         <>  
             {/* Si le type est file le form-group est en display none */}
-            <div className="form-column">
-                <div className="form-group">
+            <div className="form-column" style={{ display: type === "file" ? "none" : "flex" }}>
+                <div className="form-group" >
                     <input
+                        id="input"
                         type={inputType}
                         value={type !== "file" && type !== "checkbox" ? value : undefined}
                         checked={type === "checkbox" ? checked : undefined}

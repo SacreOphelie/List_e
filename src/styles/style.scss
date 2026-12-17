@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 
-body,a,button,input,textarea,select {
+body,a,button,input,textarea,select,label {
     cursor:none !important;
     @media(max-width:$width-tablette){
         cursor:auto !important;
@@ -281,6 +281,62 @@ form{
         gap:$gap-medium;
         p{
             @include texte();
+        }
+        &:has(input[type="file"]){
+            flex-direction:column;
+            gap:$gap-small;
+            .error-message{
+                padding:0;
+                color:$couleur-primaire;
+            }
+        .container-img{
+            display:flex;
+            min-width:200px;
+            height:200px;
+            flex-direction:column;
+            gap:$gap-small;
+            background-color:$couleur-terciaire;
+            border-radius:$border-radius-medium;
+            width:fit-content;
+            position:relative;
+            overflow:hidden;
+            label{
+                @include texte($taille:14px,$align: center);
+                background-color:$couleur-secondaire;
+                border-radius:$border-radius-medium;
+                padding:$padding-small;
+                position:absolute;
+                bottom:0px;
+                left:50%;
+                transform:translateX(-50%) translateY(50px);
+                width:150px;
+                transition: transform 0.4s $gentle;
+                z-index:$z-index-low;
+            }
+            img{
+                width:100%;
+                height:100%;
+                object-fit:cover; 
+            }
+            &::after{
+                content:'';
+                display:block;
+                position:absolute;
+                inset:0;
+                background-color:$couleur-claire;
+                z-index:$z-index-nul;
+                opacity:0;
+                transition: opacity 0.4s $gentle;
+            }
+            &:hover{
+                label{
+                    transform:translateY(-25px) translateX(-50%);
+                }
+                &::after{
+                    opacity:0.75;
+                }
+            }
+        }
         }
     }
     .form-column{

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createUser, emailExists } from "@/lib/getUsers";
 import Input from "@/components/formulaire/Input";
 import PrimaryButton from "@/components/PrimaryButton";
 import SwitchSpan from "@/components/SwitchSpan";
+import Image from "next/image";
 
 const messageErrors = {
   lastName: "Le nom est requis.",
@@ -29,7 +30,17 @@ export default function InscriptionForm() {
   const [plainPassword, setPlainPassword] = useState('');
   const [plainPasswordConfirm, setPlainPasswordConfirm] = useState('');
   const [profilePicture, setProfilePicture] = useState(null);
+  const [profilePicturePreview, setProfilePicturePreview] = useState(null);
   const [isPublic, setIsPublic] = useState(true);
+
+  // Preview de l'image de profil
+  useEffect(() =>{
+    return() => {
+      if(profilePicturePreview){
+        URL.revokeObjectURL(profilePicturePreview);
+      }
+    }
+  }, [profilePicturePreview]);
 
   // Gestion des erreurs
   const [errors, setErrors] = useState({});
@@ -69,6 +80,24 @@ export default function InscriptionForm() {
   // Enlevé les erreurs si les champs sont remplis
   function clearError(field){
     setErrors((prev) => ({ ...prev, [field]: undefined }));
+  }
+
+  // Gestion de la preview de l'image de profil
+  function handlePictureChange(e) {
+    const file = e.target.files?.[0] ?? null;
+    clearError("profilePictureFile");
+
+    // limite de 2 Mo pour l'image de profil
+    if (file && file.size > 2_000_000) {
+      setErrors((prev) => ({ ...prev, profilePictureFile: "L'image ne doit pas dépasser 2 Mo." }));
+      setProfilePicture(null);
+      setProfilePicturePreview(null);
+      e.target.value = "";
+      return;
+    }
+
+    setProfilePicture(file);
+    setProfilePicturePreview(file ? URL.createObjectURL(file) : null);
   }
 
   async function handleSubmit(e) {
@@ -144,13 +173,17 @@ export default function InscriptionForm() {
       ) : (
         <>
           <div className="form-row">
-            <Input
-              id="photo-profil"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={(e) => setProfilePicture(e.target.files?.[0] ?? null)}
-            />
-            {profilePicture && <p>Fichier choisi : {profilePicture.name}</p>}
+            <p>Choisissez une photo de profil (optionnel)</p>
+            <div className="container-img">
+              <label htmlFor="photo-profil">Choisir une photo de profil</label>
+              <Image src={profilePicturePreview ?? "/images/placeholder.png"} alt="Default Profile" width={100} height={100} />
+              <Input
+                id="photo-profil"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={(e) => handlePictureChange(e)}
+              />
+            </div>
             {errors.profilePictureFile && <p className="error-message">{errors.profilePictureFile}</p>}
           </div>
           <div className="form-row">
