@@ -50,7 +50,7 @@ export default function InscriptionForm() {
   const [message, setMessage] = useState('');
 
   // Gestions des étapes du formulaire
-  const [step, setStep] = useState(2);
+  const [step, setStep] = useState(1);
 
   // Gestion des erreurs
   function getError(field,value){
