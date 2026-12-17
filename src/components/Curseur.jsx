@@ -20,7 +20,7 @@ export default function Curseur() {
         const target = e.target;
         setIsHovering(
           target instanceof Element && Boolean(target.closest(
-            'a, button, input,label, textarea, [role="button"], .choice, .question, .menu-burger, .eye-mdp'
+            'a, button, input,label, textarea, [role="button"], .choice, .question, .menu-burger, .eye-mdp, .icones'
           ))
         );
       };

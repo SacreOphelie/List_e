@@ -6,6 +6,7 @@ import Input from "@/components/formulaire/Input";
 import PrimaryButton from "@/components/PrimaryButton";
 import SwitchSpan from "@/components/SwitchSpan";
 import Image from "next/image";
+import IconeSupprimer from "@/components/icones/Supprimer";
 
 const messageErrors = {
   lastName: "Le nom est requis.",
@@ -100,6 +101,13 @@ export default function InscriptionForm() {
     setProfilePicturePreview(file ? URL.createObjectURL(file) : null);
   }
 
+  // Supprimer l'image de profil
+  function removeProfilePicture(){
+    setProfilePicture(null);
+    setProfilePicturePreview(null);
+    clearError("profilePictureFile");
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setErrors({});
@@ -175,6 +183,7 @@ export default function InscriptionForm() {
           <div className="form-row">
             <p>Choisissez une photo de profil (optionnel)</p>
             <div className="container-img">
+              {profilePicturePreview &&(<IconeSupprimer onClick={() => removeProfilePicture()} />)}
               <label htmlFor="photo-profil">Choisir une photo de profil</label>
               <Image src={profilePicturePreview ?? "/images/placeholder.png"} alt="Default Profile" width={100} height={100} />
               <Input
