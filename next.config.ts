@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "api-liste.sacreophelie.be",
-        pathname: "/public/images/themes/**",
+        pathname: "/images/themes/**",
       },
     ],
     dangerouslyAllowLocalIP: true,
