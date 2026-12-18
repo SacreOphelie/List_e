@@ -136,7 +136,8 @@ export default function InscriptionForm() {
           return;
         }
         setStep(2);
-      } catch {
+      } catch(errorMail) {
+        console.error("Erreur lors de la vérification de l'email :", errorMail);
         setMessage("Impossible de vérifier l'email. Veuillez réessayer.");
       }
       return;
