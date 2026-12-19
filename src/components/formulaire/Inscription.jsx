@@ -59,7 +59,8 @@ export default function InscriptionForm() {
       return messageErrors[field];
     }
     // Detecte les erreurs email
-    if (field === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    // Regex de base d'un mail + règle de HTML5 pour avoir les mêmes règles que l'api
+    if (field === "email" && !/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(value)) {
       return "L'email n'est pas valide.";
     }
     // Detecte les erreurs pour le mot de passe
