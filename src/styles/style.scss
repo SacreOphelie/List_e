@@ -401,6 +401,9 @@ form{
         padding: $padding-small;
         padding-bottom: 0;
     }
+    p{
+        @include texte();
+    }
 }
 
 // Composant SwitchSpan
