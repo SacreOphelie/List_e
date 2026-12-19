@@ -17,7 +17,14 @@ export async function createUser(payload: Record<string, unknown>): Promise<Crea
   // On utilise FormData pour gérer l'upload de fichiers (photo de profil)
   const formData = new FormData();
   Object.entries(payload).forEach(([key, value]) => {
-    if (value) formData.append(key, value as string | Blob);
+    // On ignore seulement les valeurs vraiment absentes (pas false !)
+    if (value === null || value === undefined || value === "") return;
+
+    if (typeof value === "boolean") {
+      formData.append(key, value ? "true" : "false");
+    } else {
+      formData.append(key, value as string | Blob);
+    }
   });
 
 
