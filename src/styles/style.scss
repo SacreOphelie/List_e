@@ -438,5 +438,20 @@ form{
     }
 }
 
+// Style du toastify
+.toast-success{
+    background-color:$couleur-claire !important;
+    color:$couleur-sombre !important;
+    font-family:'Comfortaa' !important;
+    font-weight:600 !important;
+    width:fit-content;
+    padding:$padding-medium;
+}
 
+.Toastify__toast-container {
+  @include texte();
+}
 
+.toast-progress-bar {
+  background: $couleur-secondaire !important;
+}

@@ -8,6 +8,8 @@ import SwitchSpan from "@/components/SwitchSpan";
 import Image from "next/image";
 import IconeSupprimer from "@/components/icones/Supprimer";
 import Loading from "@/components/formulaire/Loading";
+import { toast } from 'react-toastify';
+import { useRouter } from 'next/navigation';
 
 const messageErrors = {
   lastName: "Le nom est requis.",
@@ -55,6 +57,9 @@ export default function InscriptionForm() {
 
   // Gestion du chargement du formulaire
   const [isLoading, setIsLoading] = useState(false);
+
+  // Gestion de la redirection après l'inscription
+  const router = useRouter();
 
   // Gestion des erreurs
   function getError(field,value){
@@ -173,6 +178,11 @@ export default function InscriptionForm() {
     }finally{
       setIsLoading(false);
     }
+    toast('Inscription réussie', {
+        className: 'toast-success',
+        progressClassName: 'toast-progress-bar',
+    });
+    router.push('/connexion');
   }
 
   return (
