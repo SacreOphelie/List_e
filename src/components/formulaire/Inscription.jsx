@@ -7,6 +7,7 @@ import PrimaryButton from "@/components/PrimaryButton";
 import SwitchSpan from "@/components/SwitchSpan";
 import Image from "next/image";
 import IconeSupprimer from "@/components/icones/Supprimer";
+import Loading from "@/components/formulaire/Loading";
 
 const messageErrors = {
   lastName: "Le nom est requis.",
@@ -51,6 +52,9 @@ export default function InscriptionForm() {
 
   // Gestions des étapes du formulaire
   const [step, setStep] = useState(1);
+
+  // Gestion du chargement du formulaire
+  const [isLoading, setIsLoading] = useState(false);
 
   // Gestion des erreurs
   function getError(field,value){
@@ -131,6 +135,7 @@ export default function InscriptionForm() {
 
     // Si il y a aucune erreur et que l'email n'existe pas encore, on passe à l'étape 2
     if (step === 1) {
+      setIsLoading(true);
       try {
         if (await emailExists(email)) {
           setErrors({ email: "Cet email est déjà utilisé." });
@@ -140,10 +145,13 @@ export default function InscriptionForm() {
       } catch(errorMail) {
         console.error("Erreur lors de la vérification de l'email :", errorMail);
         setMessage("Impossible de vérifier l'email. Veuillez réessayer.");
+      }finally{
+        setIsLoading(false);
       }
       return;
     }
 
+    setIsLoading(true);
     // Si il n'y a pas d'erreur et qu'on est à l'étape 2, on envoie les données 
     try{
       const result = await createUser({
@@ -162,11 +170,12 @@ export default function InscriptionForm() {
     }catch(error){
       console.error("Erreur lors de l'inscription :", error);
       setMessage("Une erreur est survenue lors de l'inscription. Veuillez réessayer plus tard.");
+    }finally{
+      setIsLoading(false);
     }
   }
 
   return (
-
     // noValidate : Empêche le navigateur de valider le formulaire automatiquement, ce qui permet de gérer la validation côté client
     <form onSubmit={handleSubmit} noValidate> 
       {message && <p className="error-message">{message}</p>}
@@ -209,9 +218,9 @@ export default function InscriptionForm() {
       )}
       <div className="container-btn">
         {step === 2 && (
-          <PrimaryButton type="button" onClick={() => setStep(1)} text="Retour" />
+          <PrimaryButton type="button" onClick={() => setStep(1)} text="Retour"  />
         )}
-        <PrimaryButton type="submit" text={step === 1 ? "Suivant" : "Créer un compte"} className=" primary-button right"/>
+        <PrimaryButton type="submit" text={isLoading ? <Loading /> : step === 1 ? "Suivant" : "Créer un compte"} disabled={isLoading} className=" primary-button right"/>
       </div>
     </form>
   );
