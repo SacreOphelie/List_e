@@ -11,6 +11,7 @@ export type CreateUserResult = {
   general?: string;
 };
 
+// Inscription d'un nouvel utilisateur
 export async function createUser(payload: Record<string, unknown>): Promise<CreateUserResult> {
   let res;
 
@@ -28,7 +29,7 @@ export async function createUser(payload: Record<string, unknown>): Promise<Crea
   });
 
 
-  try {
+  try{
     res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users`, {
       method: "POST",
       headers: {
@@ -36,7 +37,7 @@ export async function createUser(payload: Record<string, unknown>): Promise<Crea
       },
       body: formData,
     });
-  } catch {
+  }catch{
     // réseau coupé, API éteinte, CORS bloqué...
     return { ok: false, errors: {}, general: "Impossible de joindre le serveur." };
   }
@@ -61,6 +62,7 @@ export async function createUser(payload: Record<string, unknown>): Promise<Crea
   return { ok: false, errors: {}, general: "Une erreur est survenue, réessaie plus tard." };
 }
 
+// Vérification de l'existence d'un email (pour l'inscription)
 export async function emailExists(email: string): Promise<boolean> {
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/check-email`, {
     method: "POST",
@@ -69,4 +71,26 @@ export async function emailExists(email: string): Promise<boolean> {
   });
   if (!res.ok) throw new Error("Vérification impossible");
   return (await res.json()).exists;
+}
+
+// Connexion 
+
+export type LoginResult = { ok: boolean; error?: string };
+
+export async function login(email: string, password: string): Promise<LoginResult> {
+  try{
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+
+    if(res.ok) return { ok: true };
+
+    const data = await res.json().catch(() => ({}));
+    return { ok: false, error: data.error ?? "Une erreur est survenue, réessaie plus tard." };
+
+  }catch{
+    return { ok: false, error: "Impossible de joindre le serveur." };
+  }
 }

@@ -62,7 +62,7 @@ export default function InscriptionForm() {
   const router = useRouter();
 
   // Gestion des erreurs
-  function getError(field,value){
+  function getErrors(field,value){
     // Detecte les champs vides
     if(!value.trim()){
       return messageErrors[field];
@@ -85,7 +85,7 @@ export default function InscriptionForm() {
 
   // Erreur si les champs sont vides ou si les mots de passe ne correspondent pas
   function setError(field,value){
-    setErrors((prev) => ({ ...prev, [field]: getError(field, value) }));
+    setErrors((prev) => ({ ...prev, [field]: getErrors(field, value) }));
   }
 
   // Enlevé les erreurs si les champs sont remplis
@@ -128,7 +128,7 @@ export default function InscriptionForm() {
     const valeurs = { lastName, firstName, email, plainPassword, plainPasswordConfirm };
 
     Object.entries(valeurs).forEach(([field, value]) => {
-      const erreur = getError(field, value);
+      const erreur = getErrors(field, value);
       if (erreur) erreurs[field] = erreur;
     });
 
@@ -226,7 +226,7 @@ export default function InscriptionForm() {
           </div>
         </>
       )}
-      <div className="container-btn">
+      <div className="formulaire-btn">
         {step === 2 && (
           <PrimaryButton type="button" onClick={() => setStep(1)} text="Retour"  />
         )}

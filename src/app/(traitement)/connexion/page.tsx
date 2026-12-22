@@ -5,6 +5,7 @@ import Fleche from "@/components/illustrations/Fleche";
 import {useRouter} from "next/navigation";
 import "@/styles/connexion.scss";
 import Link from "next/link";
+import ConnexionForm from "@/components/formulaire/Connexion";
 
 export default function Connexion(){
     const router = useRouter();
@@ -19,7 +20,7 @@ export default function Connexion(){
                 <div className="formulaire">
                     <p className="texte-connexion">Pas de compte ?<Link href="/inscription"><span> Créer un compte</span></Link></p>
                     <div className="formulaire-connexion">
-                        {/* <InscriptionForm /> */}
+                        <ConnexionForm />
                     </div>
                 </div>
             </div>
