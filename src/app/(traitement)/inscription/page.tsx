@@ -6,6 +6,7 @@ import {useRouter} from "next/navigation";
 import "@/styles/connexion.scss";
 import Link from "next/link";
 import InscriptionForm from "@/components/formulaire/Inscription";
+import FondIlluForm from "@/components/illustrations/fonds/FondIlluForm";
 
 export default function Inscription(){
     const router = useRouter();
@@ -22,6 +23,7 @@ export default function Inscription(){
                     <div className="formulaire-inscription">
                         <InscriptionForm />
                     </div>
+                    <FondIlluForm />
                 </div>
             </div>
         </FrontPage>

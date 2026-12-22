@@ -4,6 +4,8 @@
         flex-direction:column;
         gap:$gap-large;
         align-items:center;
+        position:relative;
+
     }
     .return{
         display:flex;
@@ -21,6 +23,7 @@
         }
     }
     .formulaire{
+        margin-top:$padding-medium;
         background-color:$couleur-claire;
         width:100%;
         position:relative;

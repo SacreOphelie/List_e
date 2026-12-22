@@ -6,6 +6,7 @@ import {useRouter} from "next/navigation";
 import "@/styles/connexion.scss";
 import Link from "next/link";
 import ConnexionForm from "@/components/formulaire/Connexion";
+import FondIlluForm from "@/components/illustrations/fonds/FondIlluForm";
 
 export default function Connexion(){
     const router = useRouter();
@@ -22,6 +23,7 @@ export default function Connexion(){
                     <div className="formulaire-connexion">
                         <ConnexionForm />
                     </div>
+                    <FondIlluForm />
                 </div>
             </div>
         </FrontPage>

@@ -39,7 +39,7 @@ const items = Illus.map(({ id, type, top, left, size, rotate = 0, color = "prima
   },
 }));
 
-export default function FondIllu() {
+export default function FondIlluTuto() {
   return (
     <div className="container-fond-illu" aria-hidden="true">
       {items.map(({ id, Component, style }) => (
