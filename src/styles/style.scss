@@ -279,6 +279,15 @@ form{
     display:flex;
     flex-direction:column;
     gap:$gap-medium;
+    .error-message{
+        padding:0;
+        color:$couleur-primaire;
+    }
+    .link-mdp{
+        margin-top:-10px;
+        margin-left:$padding-small;
+        @include texte($couleur:$couleur-secondaire,$taille:14px,$weight:200);
+    }
     .form-group{
         display:flex;
         border-bottom:1px solid $couleur-sombre;
@@ -300,10 +309,6 @@ form{
         &:has(input[type="file"]){
             flex-direction:column;
             gap:$gap-small;
-            .error-message{
-                padding:0;
-                color:$couleur-primaire;
-            }
             .container-img{
                 display:flex;
                 min-width:200px;

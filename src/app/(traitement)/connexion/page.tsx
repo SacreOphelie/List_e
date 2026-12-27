@@ -14,7 +14,7 @@ export default function Connexion(){
         <FrontPage id="connexion">
             <div className="mini-wrapper">
                 <Link href="/" className="return">
-                    <Fleche onClick={() => router.back()} />
+                    <Fleche onClick={() => router.push("/")} />
                     <p>Retour au site</p>
                 </Link>
                 <h1 className="underline">Connexion</h1>

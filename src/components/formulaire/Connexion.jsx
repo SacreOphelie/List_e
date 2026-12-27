@@ -7,6 +7,7 @@ import Input from "@/components/formulaire/Input";
 import PrimaryButton from "@/components/PrimaryButton";
 import Loading from "@/components/formulaire/Loading";
 import { toast } from 'react-toastify';
+import Link from "next/link";
 
 const messageErrors = {
   email: "L'email est requis.",
@@ -28,7 +29,7 @@ export default function ConnexionForm(){
     const [isLoading, setIsLoading] = useState(false);
 
     // gestion de la redirection
-    // const router = useRouter();
+    const router = useRouter();
 
     // Gestion des erreurs
     function getErrors(field, value){
@@ -91,6 +92,8 @@ export default function ConnexionForm(){
             className: "toast-success",
             progressClassName: "toast-progress-bar",
         });
+
+        router.push('/profil');
     }
 
     return(
@@ -100,6 +103,7 @@ export default function ConnexionForm(){
         onBlur={(e) => setError("email", e.target.value)}/>
             <Input name="password" type="password" placeholder="Mot de passe" error={errors.password} value={password} onChange={(e) => { setPassword(e.target.value); clearError("password"); }}
         onBlur={(e) => setError("password", e.target.value)}/>
+        <Link href="#" className="link-mdp">Mot de passe oublié ?</Link>
         <div className="formulaire-btn">
             <PrimaryButton type="submit" text={isLoading ? <Loading /> : "Se connecter"} disabled={isLoading} />
         </div>
