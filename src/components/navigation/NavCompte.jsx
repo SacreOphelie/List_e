@@ -7,10 +7,14 @@ import Fleche from '@/components/illustrations/Fleche';
 import { useRouter } from 'next/navigation';
 import {linksCompte} from '@/lib/pages';
 import IconeDeconnexion from '@/components/icones/Deconnexion';
+import { usePathname } from 'next/navigation';
 
 export default function NavLogo() {
 
   const router = useRouter();
+  const pathname = usePathname();
+  // On utilise un état pour forcer le re-render du composant lorsque l'index actif change, ce qui permet de mettre à jour la classe "active" sur le lien correspondant.
+  const active = linksCompte.findIndex(({href})=> href === "/profil" ? pathname === "/profil" : pathname.startsWith(href));
 
   return (
     <nav className="nav-compte">
@@ -20,9 +24,12 @@ export default function NavLogo() {
           <p>Retour au site</p>
       </Link>
       <ul>
-        {linksCompte.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href}>{link.label}</Link>
+        {linksCompte.map((link,i) => (
+          <li key={link.href} className={active === i ? 'active' : ''}>
+            <span></span>
+            <Link href={link.href} >
+              {link.label}
+            </Link>
           </li>
         ))}
       </ul>

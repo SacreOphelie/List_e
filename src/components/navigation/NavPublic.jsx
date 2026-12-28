@@ -34,6 +34,7 @@ export default function NavPublic() {
         <span className="nav-selecteur" ref={selecteur}></span>
         {links.map((link,i) => (
           <li key={link.href}>
+            
             <Link href={link.href} className={active === i ? 'active' : ''}>{link.label}</Link>
           </li>
         ))}

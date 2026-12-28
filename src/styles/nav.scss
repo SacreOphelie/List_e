@@ -247,8 +247,25 @@
         gap:$gap-medium;
         list-style:none;
         li{
+            display:flex;
+            align-items:center;
+            span{
+                display:block;
+                width:0;
+                background-color:$couleur-primaire;
+                height:5px;
+                transition: width 0.4s $gentle,margin-right 0.4s $gentle;
+                
+            }
             a{
                 @include ecriture();
+                height:15px;
+            }
+        }
+        .active{
+            span{
+                width:15px;
+                margin-right:$gap-xsmall;
             }
         }
     }
