@@ -204,16 +204,27 @@
 
 .nav-compte{
     position:fixed;
-    top:0;
+    top:$padding-small;
     left:0;
+    bottom:$padding-small;
     width:fit-content;
-    height:100%;
     display:flex;
     flex-direction: column;
     z-index:$z-index-max;
     padding: $padding-large;
     gap:$gap-medium;
+    height:auto;
     border-right: 2px solid $couleur-sombre;
+    .logo{
+        width:100%;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        #logo{
+            width:100%;
+            height:40px;
+        }
+    }
     .return{
         display:flex;
         align-items:center;

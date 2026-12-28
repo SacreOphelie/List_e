@@ -1,4 +1,5 @@
 import FrontPage from "@/components/pages/FrontPage";
+import "@/styles/profil.scss";
 
 export default function Profil(){
     return(
