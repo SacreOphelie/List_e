@@ -1,9 +1,9 @@
-import NavLogo from "@/components/navigation/NavLogo";
+import NavCompte from "@/components/navigation/NavCompte";
 
 export default function CompteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <header><NavLogo /></header>
+      <header><NavCompte /></header>
       <main>{children}</main>
     </>
   );

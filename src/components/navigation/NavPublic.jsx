@@ -28,8 +28,8 @@ export default function NavPublic() {
   }, [active]);
 
   return (
-    <nav className="wrapper">
-      <Link href="/" className="nav-logo"><Logo /></Link>
+    <nav className="wrapper nav-public">
+      <Link href="/" className="logo"><Logo /></Link>
       <ul ref={menu_desktop} className="menu-desktop">
         <span className="nav-selecteur" ref={selecteur}></span>
         {links.map((link,i) => (
@@ -39,7 +39,7 @@ export default function NavPublic() {
         ))}
       </ul>
       <div className="nav-burger">
-        <Link href="/connexion" className="nav-compte"><IconeCompte /></Link>
+        <Link href="/connexion" className="compte"><IconeCompte /></Link>
         <div className={isOpen ? "menu-burger active" : "menu-burger"}>
           <div className={isOpen ? "span-burger active" : "span-burger"} onClick={() => setIsOpen(!isOpen)}>
             <span></span>

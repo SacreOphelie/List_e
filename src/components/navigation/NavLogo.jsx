@@ -5,8 +5,8 @@ import Link from 'next/link';
 export default function NavLogo() {
 
   return (
-    <nav className="wrapper">
-      <Link href="/" className="nav-logo"><Logo /></Link>
+    <nav className="wrapper nav-logo">
+      <Link href="/" className="logo"><Logo /></Link>
     </nav>
   );
 }

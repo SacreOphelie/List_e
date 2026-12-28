@@ -1,4 +1,4 @@
-nav{
+.nav-public,.nav-logo{
     position: fixed;
     padding: $padding-small 0;
     top: 10px;
@@ -65,7 +65,7 @@ nav{
             }
         }
     }
-    .nav-compte{
+    .compte{
         position:relative;
         z-index:$z-index-low;
         transition: opacity 0.4s $gentle;
@@ -85,6 +85,11 @@ nav{
             transition: width 0.4s $gentle;
             span{
                 @include texte($taille:20px,$weight:600,$couleur:$couleur-claire);
+            }
+            .icones{
+                path{
+                    fill:$couleur-claire;
+                }
             }
         }
         &:hover{
@@ -191,6 +196,60 @@ nav{
         }
         .menu-burger{
             display:flex;
+        }
+    }
+}
+
+// Nav compte
+
+.nav-compte{
+    position:fixed;
+    top:0;
+    left:0;
+    width:fit-content;
+    height:100%;
+    display:flex;
+    flex-direction: column;
+    z-index:$z-index-max;
+    padding: $padding-large;
+    gap:$gap-medium;
+    border-right: 2px solid $couleur-sombre;
+    .return{
+        display:flex;
+        align-items:center;
+        gap:$gap-xsmall;
+        width:fit-content;
+        align-self:flex-start;
+        .illu-fleche{
+            position:relative !important;
+            height:20px;
+            transform:rotate(180deg);
+        }
+        p{
+            @include texte($weight:600);
+        }
+    }
+    ul{
+        display:flex;
+        flex-direction: column;
+        padding: $padding-large 0;
+        gap:$gap-medium;
+        list-style:none;
+        li{
+            a{
+                @include ecriture();
+            }
+        }
+    }
+    .deconnexion{
+        display:flex;
+        align-items:center;
+        gap:$gap-xsmall;
+        .icone-deconnexion{
+            height:27px;
+        }
+        p{
+            @include texte($weight:600);
         }
     }
 }
