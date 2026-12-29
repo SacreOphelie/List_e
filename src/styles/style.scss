@@ -92,6 +92,9 @@ a{
     transition: width 0.4s $gentle;
     @media(max-width:$width-portable){
         width:90%;
+        &:has(.logo){
+            padding:$padding-small;
+        }
     }
 }
 
