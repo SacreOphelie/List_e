@@ -65,14 +65,6 @@ a{
         justify-content: space-between;
         padding:0 $padding-large;
         z-index:$z-index-high;
-        .fleche-precedente, .fleche-suivante{
-            width:fit-content;
-            height:fit-content;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            background-color:$couleur-primaire;
-        }
         .illu-fleche{
             position:relative;
             height:40px;
