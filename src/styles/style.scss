@@ -321,6 +321,9 @@ form{
                 width:fit-content;
                 position:relative;
                 overflow:hidden;
+                @media(max-width:$width-mobile){
+                    min-width:100%;
+                }
                 .icone-supprimer{
                     position:absolute;
                     top:5px;
@@ -365,6 +368,9 @@ form{
                 }
             }
         }
+        @media(max-width:$width-mobile){
+            flex-direction:column;
+        }
     }
     .form-column{
         display:flex;
@@ -397,8 +403,17 @@ form{
         display:flex;
         margin-top: $padding-medium;
         width:100%;
+        gap:$gap-medium;
+        justify-content:flex-end;
         .right{
             margin-left:auto;
+        }
+        @media(max-width:$width-mobile){
+            flex-direction:column-reverse;
+            align-items:flex-end;
+            .right{
+                margin-left:0;
+            }
         }
     }
     .error-message{
