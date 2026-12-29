@@ -34,11 +34,11 @@ export default function FrontPageScroll({id = "",children,footer = <></>}){
         <div className="papier">
           <div className="slide">
             <div className="container-fleche">
-              <div className="fleche-precedente">
-                {!isFirst && <Fleche onClick={previousPage} />}
+              <div className="fleche-precedente" onClick={previousPage}>
+                {!isFirst && <Fleche  />}
               </div>
-              <div className="fleche-suivante">
-                {!isLast && <Fleche onClick={nextPage} />}
+              <div className="fleche-suivante" onClick={nextPage}>
+                {!isLast && <Fleche  />}
               </div>
             </div>
             <motion.div 
